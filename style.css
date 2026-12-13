@@ -120,7 +120,7 @@ footer.night{padding:clamp(55px,6vw,96px) 0 max(30px,env(safe-area-inset-bottom)
 .footgrid{display:grid;grid-template-columns:24% 1fr;gap:5%;align-items:start}
 .footgrid p{font-size:13px;margin:22px 0 0}
 .footgrid nav{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;font:14px/1.55 var(--sans);letter-spacing:.035em}
-.footgrid .company-footer{grid-template-columns:repeat(3,auto)}
+.footgrid .company-footer{grid-template-columns:repeat(2,auto);justify-content:space-around}
 .footgrid nav div{display:flex;flex-direction:column;align-items:flex-start}
 .footgrid nav h2{margin:0 0 10px;font:600 16px/1.6 var(--sans);letter-spacing:.09em;color:var(--gold)}
 .footgrid nav a{color:#ececf4}
@@ -139,8 +139,6 @@ footer.night{padding:clamp(55px,6vw,96px) 0 max(30px,env(safe-area-inset-bottom)
  .footgrid>div{align-items:start;flex-direction:column;gap:14px}
  .footgrid nav,.footgrid .company-footer{grid-template-columns:repeat(2,1fr);gap:24px 5%;border:0;padding:0}
  .footgrid nav div{border-top:1px solid var(--line);padding-top:20px}
- .company-footer div:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);column-gap:5%}
- .company-footer div:last-child h2{grid-column:1/-1}
  .footgrid nav h2{font-size:15px;margin-bottom:7px}
 }
 @media(max-width:370px){
