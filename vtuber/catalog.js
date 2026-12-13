@@ -24,6 +24,96 @@
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting)) loadMore();
   }, { rootMargin: '480px 0px' }) : null;
+  // Track the visible rows separately from the preloaded batches.
+  const header = document.querySelector('.stellar-header');
+  const bar = document.createElement('div');
+  bar.className = 'catalog-progress';
+  bar.innerHTML = '<div class="catalog-progress-inner">' +
+    '<div class="catalog-progress-count"><b class="catalog-progress-range"></b><span class="catalog-progress-total"></span></div>' +
+    '<div class="catalog-progress-rail" role="progressbar" aria-label="制作実績の表示位置" aria-valuemin="0">' +
+      '<div class="catalog-progress-fill"><svg class="catalog-progress-star" aria-hidden="true" viewBox="0 0 28 24">' +
+        '<path fill="#ffb82e" stroke="white" stroke-width="1.4" d="M11 0Q12 10 22 11Q12 12 11 22Q10 12 0 11Q10 10 11 0Z"/>' +
+        '<path fill="#12bada" d="M22 12Q22.5 17.5 28 18Q22.5 18.5 22 24Q21.5 18.5 16 18Q21.5 17.5 22 12Z"/>' +
+      '</svg></div></div>' +
+    '<span class="catalog-progress-loaded"></span>' +
+    '<button class="catalog-progress-up" type="button" aria-label="一覧の先頭に戻る" title="一覧の先頭に戻る">' +
+      '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M10 17V4M4 10l6-6 6 6"/></svg></button></div>';
+  header.after(bar);
+  const range = bar.querySelector('.catalog-progress-range');
+  const total = bar.querySelector('.catalog-progress-total');
+  const rail = bar.querySelector('.catalog-progress-rail');
+  const loaded = bar.querySelector('.catalog-progress-loaded');
+  const number = new Intl.NumberFormat('ja-JP');
+  let frame = 0, lastRange = '', columns = 1, headerHeight = 0;
+  function scheduleProgress() {
+    if (!frame) frame = requestAnimationFrame(updateProgress);
+  }
+  function measure() {
+    columns = parseInt(getComputedStyle(grid).getPropertyValue('--cols'),10) || 1;
+    headerHeight = header.offsetHeight;
+    bar.style.setProperty('--header-edge', headerHeight+'px');
+    grid.style.setProperty('--catalog-top', headerHeight+'px');
+    scheduleProgress();
+  }
+  function updateProgress() {
+    frame = 0;
+    const rect = grid.getBoundingClientRect();
+    const top = headerHeight + bar.offsetHeight;
+    const bottom = window.innerHeight;
+    const tracking = shown > 0 && rect.top <= headerHeight && rect.bottom > top && bottom > top;
+    bar.classList.toggle('is-tracking', tracking);
+    if (!tracking) return;
+
+    // Rows vary in height (names, tags, full-length mode). Search row starts
+    // rather than reading the layout of every card in a large collection.
+    const cards = grid.children;
+    const rows = Math.ceil(shown / columns);
+    function rowAt(y) {
+      let lo = 0, hi = rows;
+      while (lo + 1 < hi) {
+        const mid = (lo + hi) >> 1;
+        if (cards[mid * columns].getBoundingClientRect().top < y) lo = mid;
+        else hi = mid;
+      }
+      return lo;
+    }
+    let first = rowAt(top) * columns;
+    const last = Math.min(shown, (rowAt(bottom) + 1) * columns);
+    while (first + 1 < last && cards[first].getBoundingClientRect().bottom <= top) first++;
+    first++;
+    const label = first === last ? number.format(first) : number.format(first)+'–'+number.format(last);
+    if (label === lastRange) return;
+    lastRange = label;
+    range.textContent = label;
+    rail.style.setProperty('--position', (100 * last / matches.length)+'%');
+    rail.setAttribute('aria-valuenow', last);
+    rail.setAttribute('aria-valuetext', matches.length+'件中、'+label+'件目を表示中');
+  }
+  function syncProgress() {
+    lastRange = '';
+    total.textContent = '全'+number.format(matches.length)+'件';
+    loaded.textContent = '';
+    const amount = document.createElement('b');
+    amount.textContent = shown === matches.length ? '全' : number.format(shown);
+    loaded.append(amount,'件読み込み済み');
+    rail.setAttribute('aria-valuemax', matches.length);
+    scheduleProgress();
+  }
+  bar.querySelector('button').addEventListener('click', () => {
+    const heading = shell.querySelector('h1');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
+  window.addEventListener('scroll', scheduleProgress, {passive:true});
+  window.addEventListener('resize', measure);
+  window.addEventListener('pageshow', measure);
+  if ('ResizeObserver' in window) {
+    const size = new ResizeObserver(measure);
+    [grid,header,shell.querySelector('.catalog-top')].forEach(el=>size.observe(el));
+  }
+  measure();
   function readState() {
     const params = new URLSearchParams(location.hash.slice(1));
     const gender = params.get("gender") || "all";
@@ -106,6 +196,7 @@
   function updateStatus() {
     status.hidden = false;
     status.textContent = `${matches.length}件中 ${shown}件を表示`;
+    syncProgress();
     more.hidden = shown >= matches.length;
     moreButton.disabled = false;
     moreButton.textContent = 'さらに表示';

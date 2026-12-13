@@ -1,0 +1,143 @@
+/* A slim extension of the header, visible only while browsing the grid. */
+.catalog-progress {
+  position:fixed;
+  inset:var(--header-edge, 0px) 0 auto;
+  z-index:30;
+  color:var(--nav);
+  background:linear-gradient(98deg,#eefaff,#fff 48%,#f2fbff);
+  box-shadow:inset 0 1px #d5edf7,0 1px #cee9f4,0 5px 15px #10466d0c;
+  visibility:hidden;
+  opacity:0;
+  transform:translateY(-8px);
+  pointer-events:none;
+  transition:opacity .16s ease,transform .2s ease,visibility 0s .2s;
+}
+.catalog-progress.is-tracking {
+  visibility:visible;
+  opacity:1;
+  transform:none;
+  pointer-events:auto;
+  transition-delay:0s;
+}
+.catalog-progress-inner {
+  display:flex;
+  align-items:center;
+  gap:clamp(14px,2vw,31px);
+  width:min(1082px,calc(100% - 64px));
+  margin:auto;
+  height:54px;
+  white-space:nowrap;
+  font:500 13px/1 var(--jp);
+  font-variant-numeric:tabular-nums;
+}
+.catalog-progress-count {
+  display:flex;
+  align-items:baseline;
+  min-width:163px;
+  gap:7px;
+  font-weight:600;
+}
+.catalog-progress-range {
+  color:#10385a;
+  font:700 19px/1 "Helvetica Neue",Arial,sans-serif;
+  letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+}
+.catalog-progress-range::after {content:"件目";font:600 12px/1 var(--jp);margin-left:3px}
+.catalog-progress-total {
+  color:#326782;
+  font-size:14px;
+}
+.catalog-progress-total::before {
+  content:"/";
+  padding-right:7px;
+  font-weight:400;
+  color:#82b0c5;
+}
+.catalog-progress-rail {
+  height:5px;
+  position:relative;
+  flex:1;
+  background:#daedf5;
+  margin-inline:5px 8px;
+  border-radius:10px;
+}
+.catalog-progress-fill {
+  position:absolute;
+  inset:0 auto 0 0;
+  width:var(--position,0%);
+  border-radius:inherit;
+  background:linear-gradient(90deg,#008cbe,#24cde8);
+}
+.catalog-progress-star {
+  position:absolute;
+  height:24px;
+  width:28px;
+  top:50%;
+  right:0;
+  transform:translate(60%,-50%);
+  filter:drop-shadow(0 1px 2px #16688e15);
+}
+.catalog-progress-loaded {color:#436a82;font-weight:500;min-width:124px;text-align:right}
+.catalog-progress-loaded b {color:var(--ocean);font-size:15px;margin-right:2px}
+.catalog-progress .catalog-progress-up {
+  display:grid;
+  place-items:center;
+  position:relative;
+  padding:0;
+  border:0;
+  background:none;
+  color:var(--ocean);
+  width:44px;
+  height:44px;
+  margin-right:-5px;
+  cursor:pointer;
+  border-radius:50%;
+}
+.catalog-progress-up svg {
+  box-sizing:border-box;
+  width:34px;
+  height:34px;
+  padding:7px;
+  border:1px solid #b0dcec;
+  border-radius:50%;
+  background:white;
+}
+.catalog-progress-up:is(:hover,:focus-visible) svg {color:white;background:var(--action);border-color:var(--action)}
+.catalog-progress-up:active svg {transform:scale(.94)}
+[data-catalog-grid] a {scroll-margin-top:calc(var(--catalog-top,82px) + 66px)}
+@media(max-width:760px) {
+  .catalog-progress-inner{
+    display:grid;
+    grid-template-columns:1fr auto 38px;
+    grid-template-rows:34px 6px;
+    align-content:start;
+    width:calc(100% - 32px);
+    height:50px;
+    gap:0 10px;
+    font-size:11px;
+  }
+  .catalog-progress-count{gap:5px;min-width:0}
+  .catalog-progress-range{font-size:17px}
+  .catalog-progress-range::after{font-size:11px}
+  .catalog-progress-total{font-size:12px}
+  .catalog-progress-total::before{padding-right:5px}
+  .catalog-progress-loaded{min-width:0}
+  .catalog-progress-loaded b{font-size:13px}
+  .catalog-progress-rail{grid-area:2 / 1 / 3 / 3;height:4px;margin-inline:5px 7px}
+  .catalog-progress-star{width:21px;height:18px}
+  .catalog-progress .catalog-progress-up{grid-area:1 / 3 / 3 / 4;margin:9px -6px 0 0}
+  .catalog-progress-up svg{width:32px;height:32px;padding:6px}
+}
+@media(max-width:359px) {
+  .catalog-progress-inner{width:calc(100% - 24px);column-gap:6px}
+  .catalog-progress-range{font-size:15px}
+  .catalog-progress-loaded{font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .catalog-progress.is-tracking .catalog-progress-fill{transition:width .22s ease-out}
+}
+@media(prefers-reduced-motion:reduce) {
+  .catalog-progress{transition:none}
+}
+@media print { .catalog-progress { display:none } }
