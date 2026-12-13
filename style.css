@@ -205,7 +205,6 @@ dt{color:#cccada}
 .profile p{font-size:15px}
 @media(max-width:760px){
  .intro h2,.statement>p{font-size:min(5.42vw,32px)}
- .principles{width:calc(100% - 32px)}
  .statement-detail p{letter-spacing:normal}
  .statement-detail p:last-child{font-feature-settings:"palt"}
  .statement{display:block}
