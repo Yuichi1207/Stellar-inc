@@ -14,14 +14,40 @@
 <meta property="og:image" content="https://stellar-inc.jp/art/spire-wide.webp">
 <link rel="icon" href="/art/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=8cd9ee4a74d5">
+<link rel="stylesheet" href="/style.css?v=032b17b46f4d">
 <link rel="stylesheet" href="/privacy/policy.css">
-<script defer src="/nav.js"></script>
+<script defer src="/nav.js?v=99fb02104c15"></script>
 </head>
 <body>
 <header class="mast">
 <a href="/#top" aria-label="ステラー株式会社 トップ"><span class="brand"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Stellar</span></a>
-<nav aria-label="メイン"><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><a href="/vtuber/">VTuber制作<small lang="en">VTuber Production</small></a><a href="/company.html">会社案内<small lang="en">Company</small></a></nav>
+<nav aria-label="メイン">
+<div class="nav-group">
+<a href="/company.html">会社案内<small lang="en">Company</small></a>
+<button class="nav-toggle" aria-label="会社案内のサブメニュー" aria-controls="nav-company" aria-expanded="false" hidden></button>
+<div class="nav-panel" id="nav-company" hidden>
+<a href="/philosophy/">企業理念</a>
+<a href="/profile/">代表紹介</a>
+<a href="/team/">私たちのチーム</a>
+<a href="/company.html">会社概要</a>
+</div>
+</div>
+<a href="/#business">事業内容<small lang="en">Business</small></a>
+<a href="/#contents">自社IP<small lang="en">Original IP</small></a>
+<span class="nav-divider" aria-hidden="true"></span>
+<a href="/vtuber/">VTuber制作<small lang="en">Production</small></a>
+<div class="nav-group">
+<a href="/vtuber/works.html">制作実績<small lang="en">Works</small></a>
+<button class="nav-toggle" aria-label="制作実績のサブメニュー" aria-controls="nav-works" aria-expanded="false" hidden></button>
+<div class="nav-panel" id="nav-works" hidden>
+<a href="/vtuber/works.html">キャラクター</a>
+<a href="/vtuber/mini-works.html">ミニキャラ</a>
+<a href="/vtuber/#motion">Live2D</a>
+</div>
+</div>
+<a href="/vtuber/#pricing">料金プラン<small lang="en">Pricing</small></a>
+<a class="nav-contact" href="/vtuber/#consultation"><svg aria-hidden="true" width="21" height="16" viewBox="0 0 21 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><rect x="1" y="1" width="19" height="14" rx="1.5"/><path d="m1.5 2 9 7 9-7"/></svg>制作のご相談</a>
+</nav>
 <button class="menu" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><span></span></button>
 </header>
 <dialog id="nav" aria-label="メニュー" class="night">

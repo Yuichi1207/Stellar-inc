@@ -21,7 +21,7 @@ button,a{border:none;padding:0;background:none;color:inherit;font:inherit;text-d
 .brand{display:flex;align-items:center;gap:.15em;font:clamp(32px,3.1vw,50px)/1 var(--latin);letter-spacing:-.036em}
 .brand svg{width:.77em;color:var(--gold)}
 nav{display:flex;gap:3.3vw;font:400 clamp(13px,1vw,16px) var(--sans);letter-spacing:.09em}
-nav small,.mast nav a:first-child{display:none}
+nav small{display:none}
 nav a,.legal a{transition:color .26s}
 nav a:hover,.legal a:hover{color:var(--gold)}
 .menu,.close{width:44px;height:44px;margin-right:-9px;display:grid;place-items:center}
@@ -78,7 +78,7 @@ section#top:not(.subhero){position:relative}
  .lead{font-size:min(1.58vw,3.28svh,26px);line-height:2.05;letter-spacing:.055em;margin-top:min(4.1svh,2.8vw)}
  .foot{width:51%;padding-bottom:max(4svh,env(safe-area-inset-bottom))}
 }
-@media(max-height:550px){:root{--bar:50px}.brand{font-size:25px}.mast nav{font-size:11px}.scroll{gap:3px;padding:2px 12px}.scroll svg{height:26px}.scroll span{font-size:10px}.portal{height:82%;top:18%}}
+@media(max-height:550px){:root{--bar:50px}.brand{font-size:25px}.scroll{gap:3px;padding:2px 12px}.scroll svg{height:26px}.scroll span{font-size:10px}.portal{height:82%;top:18%}}
 @media(prefers-reduced-motion:reduce){#flight{display:none}*{transition:none!important}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(max-aspect-ratio:4/5){
@@ -351,8 +351,44 @@ dialog nav small{display:block;font:italic 15px var(--latin);color:var(--gold)}
 .subnav a:before{content:"";width:12px;height:1px;background:var(--gold);margin-right:12px}
 dialog nav a:active{background:#ffffff18;color:var(--gold)}
 .mast nav a,.footgrid nav a,.legal a{display:inline-flex;align-items:center;min-height:44px}
-.mast nav a:first-child{display:none}
-@media(max-width:839px){.mast nav{display:none}}
+@media(min-width:840px){
+ .mast{padding-inline:clamp(24px,4.5vw,96px);background:linear-gradient(#10142d99,transparent)}
+ .mast:after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--line) 15% 85%,transparent);pointer-events:none}
+ .mast nav{align-items:center;gap:clamp(18px,3vw,58px);white-space:nowrap;font-size:clamp(14px,1.1vw,17px);font-weight:500;letter-spacing:.055em}
+ .mast nav>a:not(.nav-contact),.nav-group>a{flex-direction:column;justify-content:center;gap:6px;line-height:1.3}
+ .mast nav small{display:block;font:italic clamp(12px,.9vw,14px)/1.1 var(--latin);letter-spacing:.055em;color:var(--gold)}
+ .nav-divider{width:1px;height:32px;background:var(--line);margin-inline:-.85vw}
+ .nav-group{position:relative;display:flex;align-items:center}
+ .nav-toggle{width:28px;height:44px;color:var(--gold)}
+ .nav-toggle:before{content:"";display:block;margin:0 auto;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+ .nav-toggle[aria-expanded="true"]:before{transform:translateY(2px) rotate(225deg)}
+ .nav-group:has([aria-expanded="true"])>a{color:var(--gold)}
+ .nav-panel{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:224px;padding-top:calc(var(--bar)/2 - 22px);filter:drop-shadow(0 14px 16px #090f282e)}
+ .nav-panel:not([hidden]){display:grid}
+ .mast .nav-panel a{min-height:50px;padding:0 24px;background:#151a37;border-top:1px solid #ffffff1c;font-size:14px;letter-spacing:.06em;outline-offset:-5px}
+ .nav-panel a:first-child{border-color:var(--gold)}
+ .nav-panel a:hover,.nav-panel a:focus-visible{background:#212745}
+ .mast .nav-contact{gap:.75em;justify-content:center;min-height:clamp(46px,3.8vw,58px);padding:0 1.65em;background:var(--gold);color:#171a33;text-shadow:none;border-radius:3px;font-weight:600;transition:background .25s}
+ .nav-contact:focus-visible{outline-color:var(--gold)}
+ .mast .nav-contact:hover{background:#ffe6be}
+}
+@media(min-width:840px) and (max-width:1150px){
+ .mast{padding-inline:3vw}
+ .mast nav{gap:2.2vw;letter-spacing:.025em}
+ .mast .nav-contact{padding:0 1em}
+}
+@media(min-width:840px) and (max-width:970px){
+ .mast nav{gap:1.8vw;font-size:13px}
+ .nav-divider{margin-inline:-.25vw}
+ .nav-toggle{width:24px}
+ .mast .nav-contact{gap:.5em}
+ .nav-contact svg{width:16px}
+}
+@media(min-width:840px) and (max-height:550px){
+ .mast nav small{display:none}
+ .mast .nav-contact{min-height:38px}
+ .nav-panel{max-height:calc(100dvh - var(--bar) + 3px);overflow:auto}
+}
 @media(max-width:760px){.footgrid nav{margin-top:23px}.legal{margin-top:19px;padding-top:11px}}
 
 /* VTuber production */
