@@ -183,7 +183,7 @@ dt{color:#cccada}
 .statement{display:grid;grid-template-columns:26% 1fr;align-items:baseline}
 .statement h2{margin:0;font-size:1em}
 .statement-detail{grid-column:2;margin-top:clamp(20px,2.2vw,32px)}
-.statement-detail p{font-weight:500;font-size:clamp(16px,1.15vw,17px);text-align:justify}
+.statement-detail p{font-size:clamp(16px,1.15vw,17px);text-align:justify}
 .statement-detail span{white-space:nowrap}
 .statement .tag{font-size:clamp(22px,2.4vw,31px)}
 .statement+.statement{margin-top:clamp(40px,5vw,76px);padding-top:clamp(40px,5vw,76px);border-top:1px solid var(--line2)}
@@ -193,6 +193,7 @@ dt{color:#cccada}
 }
 .values h3{margin:0;font-size:clamp(21px,2.1vw,30px);letter-spacing:.04em}
 .values h3 span{display:block;font:italic 20px/1.5 var(--latin);color:#80542a;letter-spacing:.02em;margin-bottom:8px}
+.statement h2,.statement .tag,.statement>p,.values h3,.values h3 span{font-weight:700}
 .values p{margin-top:10px}
 .values p span{display:inline-block;max-width:100%}
 #vision{position:absolute;top:0}
