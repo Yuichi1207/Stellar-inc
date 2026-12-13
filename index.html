@@ -1,312 +1,116 @@
 <!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ステラー株式会社 | IPコンテンツと仮想世界を創造するスタジオ</title>
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="format-detection" content="telephone=no">
-    <meta name="theme-color" content="#000000">
-    <meta
-      name="description"
-      content="ステラー株式会社は、キャラクター、VTuber、Live2D、デジタルコンテンツを通じて、物語と世界観を持つIPコンテンツを企画・制作するクリエイティブカンパニーです。"
-    >
-    <link rel="canonical" href="https://stellar-inc.jp/">
-    <meta property="og:title" content="ステラー株式会社 | IPコンテンツと仮想世界を創造するスタジオ">
-    <meta
-      property="og:description"
-      content="キャラクター、VTuber、Live2D、デジタルコンテンツを通じて、物語と世界観を持つIPコンテンツを企画・制作します。"
-    >
-    <meta property="og:url" content="https://stellar-inc.jp/">
-    <meta property="og:image" content="https://stellar-inc.jp/original-character-ip.png">
-    <meta property="og:image:alt" content="ステラー株式会社のIPコンテンツ制作ビジュアル">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="ja_JP">
-    <meta property="og:site_name" content="ステラー株式会社">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ステラー株式会社 | IPコンテンツと仮想世界を創造するスタジオ">
-    <meta
-      name="twitter:description"
-      content="キャラクター、VTuber、Live2D、デジタルコンテンツを通じて、物語と世界観を持つIPコンテンツを企画・制作します。"
-    >
-    <meta name="twitter:image" content="https://stellar-inc.jp/original-character-ip.png">
-    <link rel="icon" href="./favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-    <link rel="manifest" href="./site.webmanifest">
-    <link rel="stylesheet" href="./styles.css">
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://stellar-inc.jp/#organization",
-            "url": "https://stellar-inc.jp/",
-            "name": "ステラー株式会社",
-            "alternateName": "Stellar",
-            "description": "キャラクター、VTuber、Live2D、デジタルコンテンツを通じて、物語と世界観を持つIPコンテンツを企画・制作するクリエイティブカンパニーです。",
-            "foundingDate": "2019-11-13",
-            "founder": {
-              "@type": "Person",
-              "name": "毛利 雄一",
-              "jobTitle": "代表取締役"
-            },
-            "address": {
-              "@type": "PostalAddress",
-              "addressCountry": "JP",
-              "addressRegion": "大阪府",
-              "addressLocality": "豊中市",
-              "streetAddress": "夕日丘3-12-31"
-            },
-            "knowsAbout": [
-              "IPコンテンツ制作",
-              "仮想世界づくり",
-              "キャラクターデザイン",
-              "VTuber制作",
-              "Live2Dモデリング",
-              "デジタルコンテンツ制作"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://stellar-inc.jp/#website",
-            "url": "https://stellar-inc.jp/",
-            "name": "ステラー株式会社",
-            "alternateName": "Stellar",
-            "inLanguage": "ja",
-            "publisher": {
-              "@id": "https://stellar-inc.jp/#organization"
-            }
-          },
-          {
-            "@type": "WebPage",
-            "@id": "https://stellar-inc.jp/#webpage",
-            "url": "https://stellar-inc.jp/",
-            "name": "ステラー株式会社 | IPコンテンツと仮想世界を創造するスタジオ",
-            "description": "ステラー株式会社は、キャラクター、VTuber、Live2D、デジタルコンテンツを通じて、物語と世界観を持つIPコンテンツを企画・制作するクリエイティブカンパニーです。",
-            "inLanguage": "ja",
-            "isPartOf": {
-              "@id": "https://stellar-inc.jp/#website"
-            },
-            "about": {
-              "@id": "https://stellar-inc.jp/#organization"
-            }
-          },
-          {
-            "@type": "ItemList",
-            "name": "ステラー株式会社の事業領域",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "IPコンテンツ企画・制作"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "仮想世界づくり"
-              },
-              {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "キャラクターデザイン・Live2D・VTuber制作"
-              }
-            ]
-          }
-        ]
-      }
-    </script>
-  </head>
-  <body class="intro-sequence">
-    <main class="site-shell">
-      <section class="hero" aria-label="Stellar hero">
-        <canvas class="noise-canvas" id="noiseCanvas" aria-hidden="true"></canvas>
-        <div class="scanlines" aria-hidden="true"></div>
-        <div class="cursor-field" id="cursorField" aria-hidden="true"></div>
-
-        <header class="site-header">
-          <a class="brand" href="./index.html" aria-label="Stellar home">
-            <span>Stellar</span>
-          </a>
-        </header>
-
-        <div class="hero-stage">
-          <div class="kinetic-layer layer-top" data-speed="-0.28" aria-hidden="true">
-            <div class="ticker ticker-fast">
-              <span>VISION IN MOTION VISION IN MOTION&nbsp;</span>
-              <span>VISION IN MOTION VISION IN MOTION&nbsp;</span>
-            </div>
-          </div>
-
-          <div class="kinetic-layer layer-outline" data-speed="0.18" aria-hidden="true">
-            <div class="ticker ticker-slow">
-              <span>STORY IN MOTION STORY IN MOTION&nbsp;</span>
-              <span>STORY IN MOTION STORY IN MOTION&nbsp;</span>
-            </div>
-          </div>
-
-          <div class="kinetic-layer layer-bottom" data-speed="0.34" aria-hidden="true">
-            <div class="ticker ticker-medium">
-              <span>BEYOND THE FRAME BEYOND THE FRAME&nbsp;</span>
-              <span>BEYOND THE FRAME BEYOND THE FRAME&nbsp;</span>
-            </div>
-          </div>
-
-          <div class="cross cross-a" aria-hidden="true"></div>
-          <div class="cross cross-b" aria-hidden="true"></div>
-          <div class="signal-bars" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-
-          <h1 class="hero-title" aria-label="物語はここから始まる">
-            <span class="title-line" data-text="物語はここから始まる">
-              <span>物語は</span><span>ここから始まる</span>
-            </span>
-            <span class="title-ghost" aria-hidden="true">
-              <span>物語は</span><span>ここから始まる</span>
-            </span>
-          </h1>
-
-        </div>
-      </section>
-
-      <section class="service-section reveal-section" id="service" aria-labelledby="service-title">
-        <div class="section-inner">
-          <div class="section-heading">
-            <h2 id="service-title">Virtual IP Studio</h2>
-            <p>
-              キャラクターデザイン、Live2Dモデリング、デビューサポートを通じて、仮想世界の入口となるIPを形にします。
-            </p>
-          </div>
-
-          <div class="service-grid">
-            <article class="service-card">
-              <div class="card-copy">
-                <span class="card-number">01</span>
-                <h3>Character<br>Design</h3>
-                <p>世界観や個性を丁寧にヒアリングし、魅力を最大限に引き出すキャラクターデザインを制作します。</p>
-              </div>
-              <img src="./character-design-site.png" alt="世界観を表現するキャラクターデザイン制作" width="800" height="800" loading="lazy" decoding="async">
-            </article>
-
-            <article class="service-card">
-              <div class="card-copy">
-                <span class="card-number">02</span>
-                <h3>Live2D<br>Modeling</h3>
-                <p>高品質なモデリングで、自然で滑らかな表情・動きを実現。魅力が伝わるモデルを制作します。</p>
-              </div>
-              <img src="./live2d-modeling-site.png" alt="VTuberやバーチャルキャラクター向けLive2Dモデリング" width="800" height="800" loading="lazy" decoding="async">
-            </article>
-
-            <article class="service-card">
-              <div class="card-copy">
-                <span class="card-number">03</span>
-                <h3>Debut<br>Support</h3>
-                <p>配信環境の構築、素材制作、アカウント設計まで、安心のデビューをサポートします。</p>
-              </div>
-              <img src="./vtuber-debut-support-site.png" alt="VTuberデビューや配信開始を支援する制作サポート" width="800" height="800" loading="lazy" decoding="async">
-            </article>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="ip-section reveal-section" id="ip-contents" aria-labelledby="ip-title">
-        <div class="section-inner">
-          <div class="ip-heading">
-            <h2 id="ip-title">IP Contents</h2>
-            <p>
-              オリジナルキャラクターやデジタルコンテンツの企画・制作を通じて、世界観を持つIPを生み出しています。
-            </p>
-          </div>
-
-          <div class="ip-grid">
-            <article class="ip-card">
-              <div class="ip-card-copy">
-                <span class="card-number">01</span>
-                <h3>Original<br>Character</h3>
-                <p>世界観やコンセプトを設計し、オリジナルキャラクターを企画・制作します。</p>
-              </div>
-              <img class="ip-visual ip-visual-image" src="./original-character-ip-site.png" alt="世界観を持つオリジナルキャラクターIP制作" width="800" height="800" loading="lazy" decoding="async">
-            </article>
-
-            <article class="ip-card">
-              <div class="ip-card-copy">
-                <span class="card-number">02</span>
-                <h3>Digital<br>Contents</h3>
-                <p>イラスト、デジタル雑誌、ショート動画、SNSコンテンツなどを制作・販売します。</p>
-              </div>
-              <img class="ip-visual ip-visual-image" src="./digital-contents-site.png" alt="イラストやショート動画などのデジタルコンテンツ制作" width="800" height="800" loading="lazy" decoding="async">
-            </article>
-
-            <article class="ip-card">
-              <div class="ip-card-copy">
-                <span class="card-number">03</span>
-                <h3>IP<br>Development</h3>
-                <p>グッズ展開やライセンス、ブランド展開を通じて、IPを育てていきます。</p>
-              </div>
-              <img class="ip-visual ip-visual-image" src="./ip-development-goods-site.png" alt="グッズやライセンス展開によるIP開発" width="800" height="800" loading="lazy" decoding="async">
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="company-section reveal-section" id="company" aria-labelledby="company-title">
-        <div class="studio-word" aria-hidden="true">studio</div>
-        <div class="company-inner">
-          <div class="blueprint-panel">
-            <img src="./character-production-blueprint-site.png" alt="IPコンテンツとバーチャルキャラクター制作の設計図" width="900" height="900" loading="lazy" decoding="async">
-          </div>
-
-          <div class="company-copy">
-            <h2 id="company-title">Company</h2>
-            <div class="company-rule" aria-hidden="true"></div>
-            <p>
-              IPコンテンツの企画・制作と、<br>
-              バーチャルキャラクター制作を手がける<br>
-              クリエイティブスタジオです。
-            </p>
-
-            <a class="wide-link company-link" href="./company.html">
-              <span class="wide-link-label" data-text="会社案内を見る">会社案内を見る</span>
-              <span class="wide-link-arrow" aria-hidden="true">
-                <span></span>
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <footer class="site-footer" id="contact">
-        <div class="footer-inner">
-          <div class="footer-main">
-            <div class="footer-company">
-              <a class="footer-brand" href="./index.html">Stellar</a>
-              <p>ステラー株式会社</p>
-              <p>大阪府豊中市夕日丘３−１２−３１</p>
-            </div>
-
-            <div class="footer-menu">
-              <nav class="footer-nav" aria-label="Footer navigation">
-                <a href="./index.html">トップ</a>
-                <a href="#service">事業内容</a>
-                <a href="./company.html">会社案内</a>
-              </nav>
-              <a class="back-to-top" href="#" aria-label="Back to top">↑</a>
-            </div>
-          </div>
-
-          <div class="footer-bottom">
-            <small>© Stellar All Rights Reserved.</small>
-          </div>
-        </div>
-      </footer>
-    </main>
-
-    <script src="./script.js"></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141831">
+<link rel="icon" href="/art/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
+<link rel="preload" as="image" href="/sky/01.webp" fetchpriority="high">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/nav.js"></script><script defer src="/sky/flight.js"></script>
+<title>ステラー株式会社｜中国発のキャラクターIP・VTuber制作</title>
+<meta name="description" content="ステラー株式会社は、中国と世界をつなぐIPエンターテインメント企業です。大阪と上海を拠点に、VTuberのキャラクターデザインやLive2Dモデリング、自社IPの企画・展開を手がけています。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://stellar-inc.jp/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ステラー株式会社">
+<meta property="og:title" content="ステラー株式会社｜中国発のキャラクターIP・VTuber制作">
+<meta property="og:description" content="ステラー株式会社は、中国と世界をつなぐIPエンターテインメント企業です。大阪と上海を拠点に、VTuberのキャラクターデザインやLive2Dモデリング、自社IPの企画・展開を手がけています。">
+<meta property="og:url" content="https://stellar-inc.jp/">
+<meta property="og:image" content="https://stellar-inc.jp/art/spire-wide.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://stellar-inc.jp/art/spire-wide.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://stellar-inc.jp/#organization","name":"ステラー株式会社","alternateName":"Stellar","url":"https://stellar-inc.jp/","logo":"https://stellar-inc.jp/android-chrome-512x512.png","foundingDate":"2019-11-13","address":{"@type":"PostalAddress","addressRegion":"大阪府","addressLocality":"豊中市","streetAddress":"夕日丘3-12-31","addressCountry":"JP"}},{"@type":"WebSite","@id":"https://stellar-inc.jp/#website","name":"ステラー株式会社","alternateName":"Stellar","url":"https://stellar-inc.jp/","inLanguage":"ja","publisher":{"@id":"https://stellar-inc.jp/#organization"}},{"@type":"WebPage","@id":"https://stellar-inc.jp/#webpage","url":"https://stellar-inc.jp/","name":"ステラー株式会社｜中国発のキャラクターIP・VTuber制作","description":"ステラー株式会社は、中国と世界をつなぐIPエンターテインメント企業です。大阪と上海を拠点に、VTuberのキャラクターデザインやLive2Dモデリング、自社IPの企画・展開を手がけています。","inLanguage":"ja","isPartOf":{"@id":"https://stellar-inc.jp/#website"},"about":{"@id":"https://stellar-inc.jp/#organization"}}]}</script>
+</head>
+<body>
+<header class="mast">
+<a href="#top" aria-label="ステラー株式会社 トップ"><span class="brand"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Stellar</span></a>
+<nav aria-label="メイン"><a href="#top">トップ<small lang="en">Top</small></a><a href="#mission">私たちについて<small lang="en">Mission</small></a><a href="#business">事業内容<small lang="en">Business</small></a><a href="/team/">私たちのチーム<small lang="en">Our Team</small></a><a href="/company.html">会社案内<small lang="en">Company</small></a></nav>
+<button class="menu" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><span></span></button>
+</header>
+<dialog id="nav" aria-label="メニュー" class="night">
+<div class="row"><span class="brand"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Stellar</span><button class="close" aria-label="メニューを閉じる" autofocus></button></div>
+<nav><a href="#top">トップ<small lang="en">Top</small></a><a href="#mission">私たちについて<small lang="en">Mission</small></a><a href="#business">事業内容<small lang="en">Business</small></a><div class="subnav"><a href="#studio">バーチャルキャラクター制作</a><a href="#contents">自社IPの企画・展開</a></div><a href="/team/">私たちのチーム<small lang="en">Our Team</small></a><a href="/company.html">会社案内<small lang="en">Company</small></a><div class="subnav"><a href="/company.html#philosophy">企業理念</a><a href="/company.html#profile">代表紹介</a><a href="/company.html#overview">会社概要</a></div></nav>
+</dialog>
+<main>
+<section id="top" aria-label="Stellar">
+<span id="vision" aria-hidden="true"></span>
+<div class="scene night">
+<div class="portal">
+<div class="frame">
+<img id="world" src="/sky/01.webp" fetchpriority="high" alt="石門の先、夕空に浮かぶ気球と時計塔の街。花咲く石畳からランタンの灯る橋が続く。">
+<canvas id="flight" aria-hidden="true"></canvas><div class="veil"></div>
+</div>
+</div>
+<div class="narration">
+<div class="title">
+<h1>中国から、世界へ。</h1>
+<p class="translation" lang="en">From China to the World.</p>
+<p class="lead"><span>中国のクリエイティブの可能性を、世界へ届ける。</span><span>グローバルクリエイティブカンパニー</span></p>
+</div>
+<div class="destination">
+<span class="tag" lang="en">Vision</span>
+<p><span>中国から生まれたIPが、</span><span>世界中で愛される未来をつくる。</span></p>
+</div>
+</div>
+<div class="foot"><a href="#mission" class="scroll" aria-label="下にスクロールして私たちのミッションを見る"><span lang="en">SCROLL</span><svg aria-hidden="true" width="24" height="36" viewBox="0 0 24 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v31m-8-8 8 8 8-8"/></svg></a></div>
+</div>
+</section>
+<section class="paper" id="mission">
+<div class="inner intro">
+<div><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Mission</span>
+<h2><span>中国の優れたキャラクターIPを</span><span>発掘・創出し、世界へ届ける。</span></h2>
+<p class="identity"><span>ステラー株式会社は、</span><span>中国と世界をつなぐ</span><span>IPエンターテインメント企業。</span></p>
+<a class="read" href="/company.html#philosophy"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7C9 5 6 4.6 2 5v13c4-.4 7 0 10 2 3-2 6-2.4 10-2V5c-4-.4-7 0-10 2zm0 0v13M5 9q2-.1 4 .9m-4 2q2-.1 4 .9M19 9q-2-.1-4 .9m4 2q-2-.1-4 .9"/></svg>私たちの理念を見る</a></div>
+<div class="drawing"><img src="/art/character-production-blueprint-site.webp" width="900" height="900" loading="lazy" alt="イラストと立体の設計図を重ねたキャラクター制作のイメージ"></div>
+</div>
+</section>
+<section class="night" id="business"><span id="service" aria-hidden="true" style="position:absolute"></span>
+<div class="inner"><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Business</span><h2>事業内容</h2><article id="studio"><div class="chapter"><div><div class="roman"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg> Virtual IP Studio</div><h3>バーチャルキャラクター制作</h3></div><p>あなたの思い描く姿を、配信で出会えるキャラクターに。VTuberのデザインからLive2Dモデリング、初配信の準備まで、一緒に進めます。</p></div><div class="gallery"><section class="item"><div class="plate"><img src="/art/character-design-site.webp" width="800" height="800" loading="lazy" alt="髪に花を飾った少女のキャラクター原画"></div><div><h4><span>01</span>キャラクターデザイン</h4><p>好きな色やモチーフ、どんな声で話すのか。お話を伺いながら、表情や衣装にその人らしさを描き込みます。</p></div></section>
+<section class="item"><div class="plate"><img src="/art/live2d-modeling-site.webp" width="800" height="800" loading="lazy" alt="表情の動きを表す顔のメッシュ"></div><div><h4><span>02</span>Live2Dモデリング</h4><p>まばたきの速さや、振り向いたときの髪の揺れ。声や仕草に合わせて、イラストが自然に動くように仕上げます。</p></div></section>
+<section class="item"><div class="plate"><img src="/art/vtuber-debut-support-site.webp" width="800" height="800" loading="lazy" alt="ポップガードを取り付けた配信用マイク"></div><div><h4><span>03</span>デビューサポート</h4><p>配信環境を整え、配信画面に使う素材を制作します。活動を始めるためのアカウント設計もお手伝いします。</p></div></section>
+</div>
+<a id="vtuber" class="vt-feature" href="/vtuber/">
+  <span class="vt-caption"><strong>VTuber制作</strong><small>制作実績と料金<span>プラン</span>を見る</small></span>
+  <span class="vt-cast" aria-hidden="true">
+    <img class="vt-pink" src="/art/studio-pink.webp" width="960" height="1440" loading="lazy" decoding="async" alt="">
+    <img class="vt-male" src="/art/studio-male.webp" width="960" height="1440" loading="lazy" decoding="async" alt="">
+    <img class="vt-blue" src="/art/studio-blue.webp" width="960" height="1440" loading="lazy" decoding="async" alt="">
+  </span>
+</a>
+</article><article id="contents"><span id="ip-contents" aria-hidden="true" style="position:absolute"></span><div class="chapter"><div><div class="roman"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg> IP Contents</div><h3>自社IPの企画・展開</h3></div><p>オリジナルのキャラクターと、その子が暮らす世界をつくります。画面の中で始まった物語を、ファンの日常へと届けます。</p></div><div class="gallery"><section class="item"><div class="plate"><img src="/art/original-character-ip-site.webp" width="800" height="800" loading="lazy" alt="蝶ネクタイとスーツを身につけた青年の原画"></div><div><h4><span>01</span>オリジナルキャラクター</h4><p>どんな街に住み、誰と出会い、何を夢見ているのか。物語の背景から考え、キャラクターを生み出します。</p></div></section>
+<section class="item"><div class="plate"><img src="/art/digital-contents-site.webp" width="800" height="800" loading="lazy" alt="同じ青年をデフォルメした4種類の表情"></div><div><h4><span>02</span>デジタルコンテンツ</h4><p>イラストやデジタル雑誌を制作・販売します。ショート動画やSNSでも、物語の一場面を届けます。</p></div></section>
+<section class="item"><div class="plate"><img src="/art/ip-development-goods-site.webp" width="800" height="800" loading="lazy" alt="青年をあしらったマグカップとキーホルダー"></div><div><h4><span>03</span>グッズ・ライセンス展開</h4><p>デスクに置くマグカップや、毎日持ち歩くキーホルダー。グッズ企画やライセンス展開を通じて、ブランドを育てます。</p></div></section>
+</div></article></div>
+</section>
+<div class="more team-link">
+<a class="feature" href="/team/">
+<h2><span lang="en">Our Team</span>私たちのチーム</h2>
+<img src="/art/shanghai-osaka.svg" width="800" height="340" alt="" loading="lazy">
+</a>
+</div>
+<section class="paper more" id="company" aria-label="会社案内">
+<div class="inner">
+<div class="feature">
+<img class="landmark" src="/art/spire-tablet.webp" width="1680" height="1220" alt="" loading="lazy">
+<h2><span lang="en">Company</span>会社案内</h2>
+</div>
+<div class="destinations">
+<a href="/company.html#philosophy"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7C9 5 6 4.6 2 5v13c4-.4 7 0 10 2 3-2 6-2.4 10-2V5c-4-.4-7 0-10 2zm0 0v13M5 9q2-.1 4 .9m-4 2q2-.1 4 .9M19 9q-2-.1-4 .9m4 2q-2-.1-4 .9"/></svg><span>企業理念</span><small lang="en">Philosophy</small></a>
+<a href="/company.html#profile"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.2" r="4.25"/><path d="M3.5 21c.3-4.8 3.1-7.2 8.5-7.2s8.2 2.4 8.5 7.2z"/></svg><span>代表紹介</span><small lang="en">Profile</small></a>
+<a href="/company.html#overview"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 21h21m-19 0V5L14 2v19m0-13h6.5v13M7 8h.3m3.2 0h.3M7 12h.3m3.2 0h.3M7 16h.3m3.2 0h.3m6.4-4h.3m-.3 4h.3"/></svg><span>会社概要</span><small lang="en">Overview</small></a>
+</div>
+</div>
+</section>
+</main>
+<footer class="night" id="contact">
+<div class="inner">
+<div class="footgrid"><div><a href="#top" aria-label="ステラー株式会社 ホーム"><span class="brand"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Stellar</span></a>
+<p>ステラー株式会社<br>大阪府豊中市夕日丘3-12-31</p></div>
+<nav aria-label="フッター"><a href="#top">トップ<small lang="en">Top</small></a><a href="#mission">私たちについて<small lang="en">Mission</small></a><a href="#business">事業内容<small lang="en">Business</small></a><a href="/team/">私たちのチーム<small lang="en">Our Team</small></a><a href="/company.html">会社案内<small lang="en">Company</small></a></nav></div>
+<div class="legal"><small>© Stellar All Rights Reserved.</small><a href="#top">ページ上部へ</a></div>
+</div>
+</footer>
+</body></html>

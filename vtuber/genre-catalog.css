@@ -1,0 +1,29 @@
+.stellar-page .portfolio-listing .catalog-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:18px 24px;align-items:start}
+.catalog-genre-field{display:flex;align-items:center;gap:14px;grid-column:1 / -1;border-top:1px solid #e4e9f1;padding-top:18px}
+.catalog-genre-field label{font-size:14px;color:#334a76;font-weight:600}
+.catalog-genre-field select{width:250px;max-width:100%;min-height:44px;border:1px solid #d1daea;border-radius:8px;padding:8px 36px 8px 14px;background:#fff;color:#334a76;font:inherit;font-size:14px}
+.catalog-clear{border:0;background:none;text-decoration:underline;color:#637596;font:inherit;font-size:13px;min-height:44px;padding:8px 4px;margin-left:auto;cursor:pointer}
+.catalog-genre-field select:focus-visible,.catalog-clear:focus-visible{outline:2px solid #7188b8;outline-offset:3px}
+.stellar-page .portfolio-listing .catalog-grid{align-items:stretch}
+.catalog-work-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0;padding:11px 8px;list-style:none;border-top:1px solid #edf0f5;min-height:46px;box-sizing:border-box}
+.catalog-work-tags li,.detail-genre-link{border-radius:999px;background:#eff3fb;color:#52678f;font-size:11px;line-height:1.6;padding:3px 9px}
+.detail-genre-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 24px;padding:0}
+.detail-genre-link{display:inline-block;text-decoration:none;font-size:13px;padding:7px 13px}
+.drive-work-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin:0 auto 64px;max-width:980px}
+.drive-work-copy h1{font-size:30px;font-family:'Noto Serif JP','Yu Mincho',serif;line-height:1.6;margin:12px 0 22px;color:#172a5c;text-wrap:balance}
+.drive-work-copy p{font-size:15px;line-height:1.9;color:#536582}
+.drive-work-back{display:inline-block;color:#52678f;text-decoration:none;font-size:14px;margin-bottom:36px}
+.drive-work-related h2{font-family:'Noto Serif JP','Yu Mincho',serif;font-size:24px;margin:0 0 20px;color:#172a5c}
+@media(max-width:760px){.stellar-page .portfolio-listing .catalog-controls{grid-template-columns:1fr;gap:16px}.stellar-page .portfolio-listing .catalog-search{margin-top:0}.catalog-genre-field{grid-column:auto;flex-wrap:wrap;gap:10px}.catalog-genre-field select{flex:1;width:auto;min-width:180px}.catalog-clear{margin-left:0}.drive-work-intro{grid-template-columns:1fr;gap:24px}.drive-work-copy{max-width:460px;margin:auto}.drive-work-copy h1{font-size:25px}.catalog-work-tags{padding:8px 5px;min-height:48px}.catalog-work-tags li{font-size:10px;padding:3px 6px}}
+
+.catalog-load-more{display:flex;justify-content:center;padding:32px 0 12px;min-height:60px}
+.catalog-load-more[hidden]{display:none}
+.catalog-load-more .works-button{min-width:190px;min-height:44px}
+
+/* Keep category chips separate from the card's stretching grid/flex layout. */
+.catalog-work-tags{align-items:center;align-content:center;margin-top:auto}
+.catalog-work-tags>li{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;align-self:center;box-sizing:border-box;max-width:100%;margin:0;white-space:nowrap}
+@media(max-width:760px){
+ .catalog-work-tags{flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:4px;height:69px;min-height:69px;flex:none;padding:8px}
+ .catalog-work-tags>li{height:24px;min-height:24px;font-size:11px;line-height:16px;padding:4px 8px;border-radius:6px}
+}

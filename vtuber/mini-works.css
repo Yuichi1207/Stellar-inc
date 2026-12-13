@@ -1,0 +1,33 @@
+.works-kind-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.works-kind-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;box-sizing:border-box;border:1px solid #d1daea;border-radius:8px;background:#fff;color:#52678f;font-size:14px;text-decoration:none}
+.works-kind-nav a[aria-current=page]{background:#7188b8;border-color:#7188b8;color:#fff}
+.works-kind-nav a:focus-visible,.mini-art a:focus-visible{outline:3px solid #7188b8;outline-offset:3px}
+.stellar-page .mini-listing .catalog-grid,.stellar-page .mini-listing .catalog-grid.is-compact{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.stellar-page .mini-listing .mini-work-card .work-body-stage{--art-height:220px;height:248px;padding:14px;background:#fafbfc}
+.mini-listing .catalog-work-tags{display:none}
+.mini-character-gallery{grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box;margin:48px auto 0;max-width:1080px;padding-top:28px;border-top:1px solid #e4e9f1}
+.mini-character-gallery h2,.mini-detail-shell h2{font-family:'Noto Serif JP','Yu Mincho',serif;font-size:24px;color:#172a5c;margin:0 0 20px}
+.mini-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mini-art{margin:0;padding:16px;min-width:0;box-sizing:border-box;background:#fafbfc;border:1px solid #e0e5ed;border-radius:10px}
+.mini-art img{display:block;width:100%;height:220px;object-fit:contain}
+.mini-art a{display:block;color:inherit;text-decoration:none}
+.mini-art figcaption{margin-top:12px;text-align:center;font-size:13px;color:#52678f;line-height:1.5}
+.mini-detail-shell{max-width:1080px;padding:32px 24px 64px;margin:0 auto;color:#172a5c}
+.mini-detail-shell h1{font-family:'Noto Serif JP','Yu Mincho',serif;font-size:32px;margin:24px 0 28px;line-height:1.4}
+.mini-detail-back{font-size:13px;color:#52678f;text-underline-offset:4px}
+.mini-detail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.mini-detail-layout.is-mini-only{grid-template-columns:minmax(0,580px);justify-content:center}
+.mini-primary img{height:460px}
+.mini-primary-stage{height:508px;--art-height:460px;container-type:size;display:flex;align-items:center;justify-content:center}
+.mini-gallery-stage{height:252px;--art-height:220px;container-type:size}
+.mini-gallery-stage a{display:flex;align-items:center;justify-content:center;height:100%}
+.stellar-page.character-detail-page .mini-detail-fullbody .fullbody-detail-stage{max-width:100%;height:508px;--art-height:460px}
+.mini-detail-fullbody .mini-art img{height:460px}
+.mini-variants{margin-top:24px}
+.mini-variants summary{cursor:pointer;font-size:14px;color:#52678f;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.mini-variants .mini-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.mini-variants .mini-art img{height:150px}
+.mini-to-detail{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:13px;color:#52678f;text-underline-offset:4px}
+@media(max-width:760px){.mini-detail-layout{grid-template-columns:1fr;gap:32px}.mini-detail-shell{padding:24px 16px 40px}.mini-detail-shell h1{font-size:26px}.mini-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mini-art{padding:10px}.mini-art img{height:160px}.mini-primary img{height:320px}.mini-detail-fullbody .fullbody-detail-stage{height:460px;--art-height:420px}.mini-detail-fullbody .mini-art img{height:420px}.mini-character-gallery{margin-top:32px}.mini-character-gallery h2,.mini-detail-shell h2{font-size:22px}.stellar-page .mini-listing .catalog-grid,.stellar-page .mini-listing .catalog-grid.is-compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stellar-page .mini-listing .mini-work-card .work-body-stage{--art-height:150px;height:170px;padding:10px}.stellar-page .mini-listing .mini-work-card .work-identity{min-height:42px;padding:8px 5px}.mini-variants .mini-art img{height:110px}}
+@media(max-width:760px){.mini-primary-stage{height:348px;--art-height:328px}.mini-gallery-stage{height:180px;--art-height:160px}.stellar-page.character-detail-page .mini-detail-fullbody .fullbody-detail-stage{height:460px;--art-height:420px}}
+@media(max-width:360px){.stellar-page .mini-listing .mini-work-card .work-body-stage{--art-height:128px;height:144px;padding:8px}.works-kind-nav a{padding-inline:14px;font-size:13px}.mini-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-variants .mini-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

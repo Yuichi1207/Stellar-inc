@@ -1,0 +1,40 @@
+/* Bounds are presentation metadata. Original character files are never redrawn. */
+.fullbody-frame{position:relative;display:block;flex:none;width:min(100%,calc(var(--art-height,320px) * var(--art-aspect) * var(--art-scale,1)),calc(100cqh * var(--art-aspect) * var(--art-scale,1)));aspect-ratio:var(--art-aspect);overflow:hidden;margin:auto}
+.fullbody-frame .fullbody-framed-image{position:absolute;display:block;width:var(--art-width)!important;max-width:none!important;height:auto!important;max-height:none!important;left:var(--art-left);top:var(--art-top);padding:0!important;margin:0!important;object-fit:initial!important;transform:none!important;filter:none!important;border:0!important;border-radius:0!important}
+.stellar-page .portfolio-listing .catalog-top{display:block}
+.stellar-page .portfolio-listing .catalog-controls{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:none;width:100%;margin-top:24px}
+.stellar-page .portfolio-listing .works-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.stellar-page .portfolio-listing .works-filter{padding:10px 22px;min-height:44px;border:1px solid #d1daea;border-radius:999px;background:#fff;color:#52678f;font-size:14px;cursor:pointer}
+.stellar-page .portfolio-listing .works-filter[aria-pressed=true]{background:#7188b8;border-color:#7188b8;color:#fff}
+.stellar-page .portfolio-listing .catalog-search{width:340px;max-width:100%}
+.stellar-page .portfolio-listing .catalog-grid,.stellar-page .portfolio-listing .catalog-grid.is-compact{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;justify-content:stretch}
+.stellar-page .portfolio-listing .fullbody-card{min-width:0;border:1px solid #e0e5ed;background:#fff;border-radius:10px;overflow:hidden;box-shadow:none}
+.stellar-page .portfolio-listing .fullbody-card .work-body-stage{--art-height:320px;height:352px;aspect-ratio:auto;padding:16px;display:flex;align-items:center;justify-content:center;background:#fafbfc}
+.stellar-page .portfolio-listing .fullbody-card .work-identity{display:flex;justify-content:center;align-items:center;min-height:56px;height:auto;padding:12px;text-align:center;border-top:1px solid #edf0f5}
+.stellar-page .portfolio-listing .fullbody-card .work-name{font-size:14px;line-height:1.5;display:block}
+.stellar-page .portfolio-listing .fullbody-card:nth-last-child(1){grid-column:auto;width:auto;justify-self:stretch}
+.stellar-page #samples .work-body-stage{--art-height:280px}
+.stellar-page.character-detail-page .fullbody-detail-stage,.stellar-page .character-stage.fullbody-detail-stage{--art-height:640px;display:flex;align-items:center;justify-content:center;height:688px;width:100%;max-width:460px;margin:0 auto;padding:24px;box-sizing:border-box;background:#fafbfc;border:1px solid #edf0f5;border-radius:12px;justify-self:center}
+.stellar-page .detail-identity-row{display:block}
+.stellar-page .character-intro{align-items:start}
+@media(max-width:1080px){.stellar-page .portfolio-listing .catalog-grid,.stellar-page .portfolio-listing .catalog-grid.is-compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+@media(max-width:760px){.stellar-page .portfolio-listing .catalog-controls{display:block}.stellar-page .portfolio-listing .catalog-search{width:100%;margin-top:16px}.stellar-page .portfolio-listing .catalog-grid,.stellar-page .portfolio-listing .catalog-grid.is-compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stellar-page .portfolio-listing .fullbody-card .work-body-stage{--art-height:260px;height:284px;padding:12px}.stellar-page.character-detail-page .fullbody-detail-stage,.stellar-page .character-stage.fullbody-detail-stage{--art-height:500px;height:540px;max-width:380px;padding:20px}}
+@media(max-width:540px){.stellar-page .portfolio-listing .fullbody-card .work-body-stage{--art-height:232px;height:252px;padding:10px}.stellar-page .portfolio-listing .fullbody-card .work-identity{min-height:48px;padding:10px 7px}.stellar-page .portfolio-listing .fullbody-card .work-name{font-size:12px}.stellar-page .portfolio-listing .works-filter{padding:8px 15px;font-size:13px}.stellar-page.character-detail-page .fullbody-detail-stage,.stellar-page .character-stage.fullbody-detail-stage{--art-height:460px;height:500px;max-width:100%}.stellar-page .portfolio-listing .catalog-status{margin:0 0 20px}}
+@media(max-width:360px){.stellar-page .portfolio-listing .fullbody-card .work-body-stage{--art-height:204px;height:224px;padding:10px}.stellar-page .portfolio-listing .catalog-grid{gap:12px}.stellar-page .portfolio-listing .works-filter{padding:8px 12px}}
+
+.stellar-page .work-body-stage,.stellar-page .fullbody-detail-stage{container-type:size}
+
+/* The LP uses two readable columns on phones, matching the full catalog. */
+@media(max-width:760px){
+ .stellar-page #samples .showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+ .stellar-page #samples .paired-work-card .work-body-stage{--art-height:260px;height:284px;aspect-ratio:auto;padding:12px}
+}
+@media(max-width:540px){
+ .stellar-page #samples .paired-work-card .work-body-stage{--art-height:232px;height:252px;padding:10px}
+ .stellar-page #samples .paired-work-card .work-identity{height:auto;min-height:56px;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:8px}
+ .stellar-page #samples .paired-work-card .work-avatar{width:32px;height:32px}
+ .stellar-page #samples .paired-work-card .work-name{font-size:12px;line-height:1.5}
+ .stellar-page #samples .paired-work-card .work-social-links.is-compact{height:44px;min-height:44px;gap:4px;padding:0 4px}
+ .stellar-page #samples .paired-work-card .work-social-links.is-compact a{flex-basis:40px;width:40px;height:40px;min-height:40px;padding:10px}
+}
+@media(max-width:360px){.stellar-page #samples .paired-work-card .work-body-stage{--art-height:204px;height:224px}}

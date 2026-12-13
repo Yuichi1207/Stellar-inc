@@ -1,0 +1,121 @@
+/* Landing page only. Keep the catalogue and detail pages independent. */
+.stellar-landing{--paper:#fcfbf9;--inked:#151e40;--gold:#384d97;--indigo:#192450;--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+.stellar-landing .stellar-header{background:#fffefcef;border-bottom:1px solid #151e4014;backdrop-filter:blur(16px)}
+.stellar-landing .site-nav a[aria-current]{color:#465bc0}
+.stellar-page #samples a.showcase-more,#consultation #open-inquiry{
+  display:inline-flex;align-items:center;justify-content:space-between;isolation:isolate;overflow:hidden;position:relative;
+  background:#192453;color:#fff;border:0;border-radius:2px;box-shadow:none;text-shadow:none;line-height:1.5;font-weight:600;letter-spacing:.08em;
+  transition:box-shadow .4s,background .4s
+}
+
+
+/* Art plates */
+.stellar-page #samples{background:var(--paper);padding:clamp(52px,6vw,94px) 5% clamp(72px,7vw,118px);scroll-margin-top:75px}
+#samples .showcase-container,#samples .showcase-grid{width:100%;max-width:1320px;margin:auto}
+.stellar-page #samples .showcase-header{display:flex;align-items:baseline;gap:20px;margin:0 0 38px}
+#samples .showcase-title{display:flex;align-items:baseline;gap:24px;padding:0}
+#samples .showcase-title:before,#samples .showcase-subtitle:before,#samples .showcase-subtitle:after{display:none}
+#samples .showcase-title .works-eyebrow{font:italic 400 clamp(58px,6.6vw,104px)/1 Georgia,serif!important;color:var(--gold)!important;letter-spacing:-.065em!important;margin:0!important;text-transform:none}
+#samples .showcase-title h2{font:600 clamp(22px,2vw,31px)/1.5 var(--serif)!important;letter-spacing:.11em!important}
+#samples .showcase-subtitle{margin:0 0 0 auto;flex:none;padding:0;font:500 14px/1.65 "Hiragino Sans",sans-serif;letter-spacing:.08em;color:#525b78;border:0;background:none}
+.stellar-page #samples .showcase-grid{max-width:1320px;gap:38px 18px;counter-reset:work}
+.stellar-page #samples .paired-work-card{border:0;border-radius:0;box-shadow:none;background:none;counter-increment:work;transform:none}
+#samples .paired-work-card .work-body-stage{background:var(--tint,#f2f0ef);position:relative;border:none;border-radius:0}
+#samples .paired-work-card:nth-child(4n+2){--tint:#eaf0fa}
+#samples .paired-work-card:nth-child(4n+3){--tint:#f3eef5}
+#samples .paired-work-card:nth-child(4n){--tint:#edf1f2}
+#samples .work-body-stage:before{content:counter(work,decimal-leading-zero);position:absolute;top:14px;left:16px;font:italic 18px Georgia,serif;color:#596380}
+.stellar-page #samples .paired-work-card .work-identity{background:none;padding:16px 0 6px;min-height:0;height:auto;display:flex;gap:12px;align-items:center;border:0}
+.stellar-page #samples .paired-work-card .work-avatar{width:36px;height:36px}
+.stellar-page #samples .paired-work-card .work-social-links.is-compact{justify-content:flex-start;gap:0;background:none;border:none;border-bottom:1px solid #d5d7e0;padding:0 0 6px;height:auto;min-height:0}
+.stellar-page #samples .paired-work-card .work-social-links.is-compact a{width:40px;height:40px;flex-basis:40px;min-height:0;padding:11px}
+.stellar-page #samples .showcase-bottom{margin-top:clamp(42px,4vw,72px);padding:0;display:flex;align-items:center;gap:4%;border:0;justify-content:center}
+.stellar-page #samples .showcase-bottom:before,.stellar-page #samples .showcase-bottom:after{content:"";height:1px;background:#ced1dc;flex:1}
+.stellar-page #samples a.showcase-more{width:376px;min-height:76px;padding:12px 22px 12px 38px;font-size:18px;background:#203676;box-shadow:0 10px 26px #182e691a}
+.detail-lens{pointer-events:none;position:fixed;left:0;top:0;z-index:20;width:230px;height:230px;border-radius:50%;overflow:hidden;border:1px solid #fff;box-shadow:0 0 0 5px #ffffff78,0 0 0 6px #657fc46b,0 14px 48px #162d6630}
+.detail-lens img{position:absolute;top:0;left:0;max-width:none;height:auto}
+.detail-lens:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 18px #4f69ad35;background:linear-gradient(136deg,#fff6,transparent 33%,transparent 70%,#fff4)}
+
+/* A dark interlude between the two paper sections. */
+#motion{background:radial-gradient(ellipse at 100% 0%,#384889,transparent 60%),#101731}
+#motion:before,#consultation:before{display:block;inset:0;position:absolute;background:url(stars.svg) center/820px;opacity:.5;pointer-events:none}
+#motion .folio>span{font-size:clamp(58px,6.6vw,104px);letter-spacing:-.065em}
+#motion .screen img{transition:scale .85s}
+#motion .screen:hover img{scale:1.045}
+#flow{background:var(--paper)}
+.study-back{background:radial-gradient(circle at 90% 0,#e9bdad,#ac6269 95%)}
+.study-back:after{background:#8b3948}
+.study-info{background:#3c2236}
+#pricing{background:linear-gradient(135deg,#eff0f7,#e6ebfa 48%,#f5efef)}
+#pricing .plan-grid{gap:clamp(14px,2vw,32px)}
+#pricing .plan-card{background:#ffffffde;border-top:1px solid #6374aa}
+#pricing .plan-premium{border-color:#9a6887}
+#pricing .plan-card:after{opacity:.8}
+#pricing .expression-portrait{border-radius:0}
+#consultation{background:radial-gradient(ellipse at 0% 0%,#394e91,transparent 65%),#101731}
+#consultation #open-inquiry{color:#1c2d6e;background:#fff}
+#consultation #open-inquiry:is(:hover,:focus-visible){color:white}
+.cast-prints a:before{background:linear-gradient(140deg,#fff8,transparent)}
+.cast-prints a img{transition:scale .9s;transform-origin:0 20%}
+.cast-prints a:hover img{scale:1.05}
+.print-yuki{background:#8fa7d9}
+.print-pote{background:#edcca4}
+.print-shiro{background:#e6c0cf}
+@media(max-width:1050px){
+}
+@media(max-width:760px){
+  .stellar-page #samples{padding:42px 4.5% 52px;scroll-margin-top:65px}
+  .stellar-page #samples .showcase-header{display:block;margin:0 0 22px}
+  #samples .showcase-title{gap:16px}
+  #samples .showcase-title .works-eyebrow,#motion .folio>span{font-size:clamp(46px,12vw,68px)!important}
+  #samples .showcase-title h2{font-size:20px!important}
+  #samples .showcase-subtitle{font-size:12px;margin-top:10px}
+  .stellar-page #samples .showcase-grid{gap:24px 12px}
+  #samples .work-body-stage:before{font-size:13px;left:7px;top:7px}
+  .stellar-page #samples .paired-work-card .work-identity{gap:7px;padding-top:12px}
+  .stellar-page #samples .paired-work-card .work-avatar{width:27px;height:27px}
+  .stellar-page #samples .showcase-bottom{gap:0}
+  .stellar-page #samples a.showcase-more{width:min(100%,332px);min-height:62px;font-size:16px;padding:10px 16px 10px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stellar-landing *, .stellar-landing *:before,.stellar-landing *:after{transition:none!important;animation:none!important}
+  #motion .screen:hover img,.cast-prints a:hover img{scale:1}
+}
+
+/* Two editorial crops of the same image. */
+#samples .view-options{display:flex;align-items:center;gap:18px;margin-left:10px}
+#samples .view-options button{padding:10px 4px;color:#536080;border:none;border-bottom:2px solid transparent;background:none;font:500 14px/1.5 "Hiragino Sans",sans-serif;letter-spacing:.09em;cursor:pointer}
+#samples .view-options button[aria-pressed=true]{border-color:#243c88;color:#172766;font-weight:700}
+#samples .view-options button:hover{color:#172766}
+#samples .fullbody-frame{transform-origin:var(--center,50%) var(--top,0%);transition:transform .82s cubic-bezier(.22,.68,.14,1)}
+#samples .close-up .fullbody-frame{transform:scale(var(--mag,3.3))}
+#samples .close-up .work-body-stage:before,#samples .close-up .work-body-stage:after{display:none}
+#samples .paired-work-link:hover .work-name{color:#3a54aa}
+#samples .paired-work-card:has([src*="itsukikarasuba-card"]){--center:47%}
+#samples .paired-work-card:has([src*="neko_yu_channel-card"]){--center:26%;--top:12%;--mag:3.45}
+@media(max-width:980px){
+  #samples .showcase-subtitle{display:none}
+  #samples .view-options{margin-left:auto}
+}
+@media(max-width:760px){
+  .stellar-page #samples .showcase-header{display:flex;align-items:baseline;gap:8px}
+  #samples .view-options{gap:8px}
+  #samples .view-options button{font-size:13px;letter-spacing:.02em;padding:10px 2px}
+  #samples .showcase-title{gap:10px}
+  #samples .showcase-title .works-eyebrow{font-size:clamp(34px,10.4vw,50px)!important}
+}
+
+/* Keep the full silhouette still while the detail changes with the viewport. */
+@keyframes inspect-print {
+  from {scale:1.01;translate:0 -1%}
+  to {scale:1.16;translate:0 1%}
+}
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .study-art{view-timeline-name:--study}
+    .study-detail{transform-origin:45% 24%;animation:inspect-print linear both;animation-timeline:--study;animation-range:entry 10% exit 90%}
+  }
+}
+@media(hover:hover) and (pointer:fine){
+  #samples .showcase-grid:not(.close-up) .fullbody-frame{cursor:zoom-in}
+}

@@ -1,0 +1,14 @@
+/* Responsive hero artwork. Separate original layers are retained in hero-layered-20261011.html. */
+.hero-image { position: relative; width: 100%; margin: 0; background: #f5faff; }
+.hero-image-art { display: block; width: 100%; height: auto; }
+.hero-image-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero-image-cta { position: absolute; top: 58.2%; left: 7.5%; width: 34.5%; height: 13%; border-radius: 999px; }
+.hero-image-cta:focus-visible { outline: 4px solid #6153ab; outline-offset: 4px; background: #ffffff0c; }
+@media (max-width: 760px) {
+  .site-nav { display: none; }
+  .site-header { justify-content: space-between; }
+  .brand { flex-basis: 145px; }
+  .brand img { width: 145px; }
+  .header-button { min-width: 114px; }
+  .hero-image-cta { top: 68.4%; left: 18%; width: 64%; height: 8.2%; }
+}

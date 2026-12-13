@@ -1,0 +1,33 @@
+/* Shared action styles. Artwork and social-brand logos retain their own colors. */
+.stellar-page{--button-ink:#4d5e7e;--button-border:#dbe2ee;--button-soft:#f3f6fc;--button-selected:#e9effa;--button-primary:#d34782;--button-primary-hover:#bb356d;--button-focus:#647cae}
+.stellar-page :is(.works-button,.text-link,.character-return,.consultation-link,.pastel-cta-button){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:0;min-height:48px;height:auto;max-width:100%;padding:12px 24px;border:1px solid var(--button-border);border-radius:999px;background:#fff;background-image:none;box-shadow:none;color:var(--button-ink);font-family:inherit;font-size:14px;line-height:1.5;font-weight:600;letter-spacing:.02em;text-align:center;text-decoration:none;white-space:normal;transition:background-color .18s,border-color .18s,color .18s}
+.stellar-page :is(.works-button,.text-link,.character-return):hover{background:var(--button-soft);border-color:#bbc9df;color:#35486c}
+.stellar-page .works-button{display:flex;width:fit-content;min-width:190px;margin-inline:auto}
+.stellar-page .works-showcase .showcase-more{width:fit-content;min-height:48px;font-size:14px;max-width:100%;padding:12px 24px}
+.stellar-page :is(.consultation-link,.pastel-cta-button){min-height:52px;width:fit-content;min-width:240px;max-width:100%;padding:13px 28px;border-color:var(--button-primary);background:var(--button-primary);color:#fff;font-size:15px;font-weight:600;letter-spacing:.02em}
+.stellar-page :is(.consultation-link,.pastel-cta-button):not(:disabled):hover{background:var(--button-primary-hover);border-color:var(--button-primary-hover)}
+.stellar-page :is(.consultation-link,.pastel-cta-button):disabled{background:#f1e2e9;border-color:#e6d3de;color:#926f83;opacity:1;cursor:default}
+.stellar-page .character-copy .consultation-link{max-width:100%;width:fit-content;margin:24px 0 14px}
+.stellar-page :is(.works-filters,.creator-filters,.design-filters){justify-content:center;gap:8px;flex-wrap:wrap}
+.stellar-page .works-showcase .works-filters{justify-content:flex-start;gap:8px;width:auto}
+.stellar-page :is(.works-filter,.creator-filters button,.design-filters button){box-sizing:border-box;flex:none;width:auto;min-width:64px;min-height:44px;height:44px;padding:10px 16px;border:1px solid var(--button-border);border-radius:999px;background:#fff;color:var(--button-ink);box-shadow:none;font-size:13px;line-height:1.5;font-weight:500;letter-spacing:0;cursor:pointer}
+.stellar-page .works-showcase .works-filter{min-height:44px;min-width:64px;flex:none;padding:10px 16px;font-size:13px;border-color:var(--button-border);background:#fff;box-shadow:none}
+.stellar-page :is(.works-filter.is-active,.works-filter[aria-pressed=true],.creator-filters button[aria-pressed=true],.design-filters button[aria-pressed=true]){background:var(--button-selected);border-color:#c7d3e9;color:#354c73;box-shadow:none;font-weight:600}
+.stellar-page .works-showcase .works-filter.is-active{background:var(--button-selected);border-color:#c7d3e9;color:#354c73;box-shadow:none}
+.stellar-page :is(.works-filter,.creator-filters button,.design-filters button):hover{background:var(--button-soft)}
+.stellar-page .creator-card-bottom button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border:1px solid var(--button-border);border-radius:999px;background:#fff;color:var(--button-ink);font-family:inherit;font-size:14px;line-height:1.5;font-weight:600;text-align:center}
+.stellar-page .creator-card-bottom button:disabled{background:#f5f6f9;color:#99a2b4;border-color:#e6e9f0;cursor:default}
+.stellar-page .portfolio-listing .page-link{min-width:44px;min-height:44px;height:44px;padding:10px;border:1px solid transparent;border-radius:50%;background:#fff;color:var(--button-ink);font-size:13px;font-weight:500}
+.stellar-page .portfolio-listing .page-link[aria-current=page]{background:var(--button-selected);border-color:#c7d3e9;color:#354c73;font-weight:600}
+.stellar-page .catalog-search button{width:44px;height:44px;min-width:44px;min-height:44px;color:var(--button-ink)}
+.stellar-page [data-catalog-reset]{min-height:48px;padding:12px 24px;border:1px solid var(--button-border);border-radius:999px;background:#fff;color:var(--button-ink);font-size:14px;font-weight:600}
+.stellar-page :is(.works-button,.text-link,.character-return,.consultation-link,.pastel-cta-button,.works-filter,.creator-filters button,.design-filters button,.creator-card-bottom button,.page-link,[data-catalog-reset]):focus-visible{outline:3px solid var(--button-focus);outline-offset:3px}
+.stellar-page .pastel-faq-item summary::after{content:'+';margin-left:auto;flex:none;color:var(--button-ink);font-size:24px;line-height:1;font-weight:400}
+.stellar-page .pastel-faq-item[open] summary::after{content:'−'}
+@media(max-width:540px){
+ .stellar-page :is(.works-button,.text-link,.character-return){font-size:14px;min-height:48px;padding:12px 22px}
+ .stellar-page :is(.consultation-link,.pastel-cta-button){min-height:52px;font-size:15px;min-width:0;width:100%;padding:13px 22px}
+ .stellar-page :is(.creator-filters,.design-filters){gap:6px;margin:20px 0}
+ .stellar-page :is(.creator-filters button,.design-filters button,.works-filter){padding:10px 13px;font-size:12px;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){.stellar-page :is(.works-button,.text-link,.character-return,.consultation-link,.pastel-cta-button){transition:none}}

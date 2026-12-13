@@ -1,0 +1,22 @@
+/* All LP section titles share one hierarchy, including pricing and the CTA. */
+.stellar-landing{--section-title-size:32px;--section-title-color:#253c69}
+.stellar-landing main h2,.stellar-landing main h2 span{font-family:'Noto Serif JP','Hiragino Mincho ProN',serif!important;font-size:var(--section-title-size)!important;font-weight:600!important;line-height:1.5!important;letter-spacing:.03em!important;color:var(--section-title-color)!important;text-align:left!important;background:none!important;-webkit-text-fill-color:var(--section-title-color)!important;background-clip:initial!important}
+.stellar-landing main h2{margin:0!important}
+.stellar-landing .section-heading,.stellar-landing .showcase-title,.stellar-landing .creator-intro-copy,.stellar-landing .portfolio-cta-copy{text-align:left!important}
+.stellar-landing .showcase-header{align-items:flex-start;justify-content:flex-start;gap:24px;flex-wrap:wrap}
+.stellar-landing .showcase-title{min-width:0}
+.stellar-landing .showcase-subtitle{font-size:15px;margin:27px 0 0;padding-bottom:8px}
+.stellar-landing .section-heading,.stellar-landing .pastel-section-heading,.stellar-landing .showcase-title{position:relative;padding-left:20px}
+.stellar-landing .section-heading::before,.stellar-landing .pastel-section-heading::before,.stellar-landing .showcase-title::before{content:'';position:absolute;left:0;top:2px;bottom:2px;width:4px;background:#f4bed5}
+.stellar-landing .motion-heading-title{display:block;padding:0;text-align:left}
+.stellar-landing .motion-heading-title::before{display:none}
+.stellar-landing .eyebrow,.stellar-landing .works-eyebrow,.stellar-landing .pastel-heading-top>p,.stellar-landing .portfolio-cta-kicker{font:600 11px/1.6 Georgia,serif!important;letter-spacing:.2em!important;color:#7188b8!important;margin:0 0 8px!important}
+.stellar-landing .works-eyebrow>span{display:none}
+.stellar-landing .portfolio-cta h2 br{display:none}
+.stellar-landing .portfolio-cta h2 span{display:inline}
+.stellar-landing .creator-intro-copy h2{margin:8px 0 24px!important}
+.stellar-landing .portfolio-cta-copy{text-align:left!important}
+.stellar-landing .showcase-container{width:min(1120px,100%);margin-inline:auto;padding-inline:0}
+.stellar-landing .creator-intro-copy{padding-left:16px;border-left:4px solid #f4bed5}
+.stellar-landing .portfolio-cta-inner{width:min(1120px,100%);padding:36px 20px}
+@media(max-width:760px){.stellar-landing{--section-title-size:26px}.stellar-landing .showcase-subtitle{font-size:13px;margin:10px 0 0}.stellar-landing .section-heading,.stellar-landing .pastel-section-heading,.stellar-landing .showcase-title{padding-left:16px}.stellar-landing .showcase-header{gap:12px}.stellar-landing .portfolio-cta-copy h2{max-width:100%}.stellar-landing .creator-intro-copy{padding-left:12px}.stellar-landing .portfolio-cta-inner{padding:26px 16px}}

@@ -1,0 +1,252 @@
+/* The portrait window displays the supplied full-size artwork without altering it. */
+[hidden] {
+  display: none !important;
+}
+
+.works-preview {
+  padding-top: 60px;
+  padding-bottom: 72px;
+  scroll-margin-top: 140px;
+}
+
+.works-heading {
+  text-align: center;
+}
+
+.works-eyebrow {
+  margin: 0 0 10px;
+  color: #829bcc;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
+
+.works-heading h1,
+.works-heading h2 {
+  margin: 0;
+  color: #5267a8;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+.works-intro {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.works-filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 26px 0 36px;
+}
+
+.works-filter {
+  min-width: 100px;
+  min-height: 44px;
+  padding: 8px 22px;
+  color: #596ba4;
+  border: 1px solid #c8d4ef;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.works-filter.is-active {
+  color: #fff;
+  border-color: #819bd8;
+  background: #819bd8;
+}
+
+.works-filter:hover:not(.is-active) {
+  background: #f0f5ff;
+}
+
+.works-portrait-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  margin: 36px auto 0;
+}
+
+.works-portrait {
+  flex: 0 0 180px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid #dce5f8;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.works-face {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--work-color, #eef4ff);
+}
+
+.works-face img {
+  position: absolute;
+  top: var(--face-top);
+  left: var(--face-left);
+  width: var(--face-width);
+  max-width: none;
+  height: auto;
+}
+
+.works-portrait-blue {
+  --work-color: #eaf3ff;
+}
+
+.works-portrait-violet {
+  --work-color: #f0ecfb;
+}
+
+.works-portrait-pink {
+  --work-color: #ffedf4;
+}
+
+.works-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 54px;
+  margin: 38px auto 0;
+  padding: 12px 30px;
+  color: #cf6192;
+  border: 1px solid #df9fbf;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.works-button:hover {
+  background: #fff2f8;
+}
+
+.works-button:focus-visible,
+.works-filter:focus-visible,
+.works-back:focus-visible {
+  outline: 3px solid #665db3;
+  outline-offset: 4px;
+}
+
+.works-page {
+  background: linear-gradient(135deg, #f6faff, #fff8fb 52%, #faf9ff);
+}
+
+.works-main {
+  width: min(1110px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 30px 0 64px;
+}
+
+.works-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  color: #6877a7;
+  font-size: 15px;
+}
+
+.works-fullbody-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin: 36px 0 0;
+}
+
+.works-fullbody {
+  flex: 0 1 calc((100% - 48px) / 3);
+  max-width: 340px;
+  margin: 0;
+  padding: 12px 10px 20px;
+  border: 1px solid #e0e6f3;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 34%, var(--work-color), #fff 76%);
+}
+
+.works-fullbody-art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+}
+
+.works-fullbody figcaption {
+  margin-top: 12px;
+  color: #6877a7;
+  font-size: 14px;
+  text-align: center;
+}
+
+.works-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .works-preview {
+    padding-top: 42px;
+    padding-bottom: 48px;
+  }
+
+  .works-filters {
+    gap: 8px;
+    margin-top: 22px;
+    margin-bottom: 26px;
+  }
+
+  .works-filter {
+    min-width: 80px;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .works-portrait-grid {
+    gap: 12px;
+  }
+
+  .works-portrait {
+    flex-basis: min(150px, calc((100% - 24px) / 3));
+    padding: 4px;
+  }
+
+  .works-main {
+    width: calc(100% - 28px);
+    padding-top: 22px;
+  }
+
+  .works-fullbody-grid {
+    gap: 18px;
+  }
+
+  .works-fullbody {
+    flex-basis: calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 560px) {
+  .works-fullbody {
+    flex-basis: 100%;
+  }
+}
