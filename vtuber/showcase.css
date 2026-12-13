@@ -1,0 +1,102 @@
+.stellar-page .portfolio-listing .works-kind-nav {
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,960px);
+  justify-self:center;gap:6px;margin:30px auto 22px;
+}
+.stellar-page .portfolio-listing .works-kind-nav a {
+  padding:0;min-width:0;min-height:46px;font-size:clamp(13px,1.48vw,16px);
+  border:1px solid #bfdfec;background:#fff;border-radius:13px 4px;
+}
+.stellar-page .portfolio-listing .works-kind-nav a:hover {border-color:#0783ae;color:#036c96}
+.stellar-page .portfolio-listing .works-kind-nav a[aria-current] {
+  color:#fff;background:#007fa9;border-color:#007fa9;
+}
+.stellar-page [data-category] .catalog-controls,
+.stellar-page [data-category] .view-options {display:none!important}
+.stellar-page .portfolio-listing [data-category] .catalog-grid,
+.stellar-page .feature-list {
+  --cols:3;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  gap:28px 22px;margin:0 auto;padding:0;list-style:none;max-width:1020px;width:100%;
+}
+.stellar-page .portfolio-listing [data-category="motion"] .catalog-grid,
+.stellar-page .portfolio-listing [data-category="visual"] .catalog-grid,
+.stellar-page .feature-list {--cols:4}
+.stellar-page .portfolio-listing [data-category] .catalog-grid>li,
+.stellar-page .feature-list>li {list-style:none;display:block;width:100%;min-width:0;margin:0;padding:0;grid-column:auto}
+.stellar-page .art-tile {
+  display:grid;width:100%;padding:0;gap:10px;border:0;background:transparent;
+  font:700 clamp(13px,1.35vw,16px)/1.6 var(--jp);text-align:left;color:#18335b;cursor:zoom-in;
+}
+.art-tile .art-image {
+  display:grid;position:relative;overflow:hidden;aspect-ratio:1;background:#fff;
+  border:1px solid #1b689519;border-radius:16px 5px;width:100%;
+}
+.art-tile .art-image img {
+  width:100%;height:100%;object-fit:contain;position:absolute;inset:0;margin:0;
+}
+[data-showcase="logo"] .art-image {aspect-ratio:1.72}
+[data-showcase="logo"] .art-image img {padding:8% 10%;box-sizing:border-box}
+[data-showcase="visual"] .art-image {aspect-ratio:3/4;background:linear-gradient(150deg,#fff,#e6edff)}
+[data-showcase="visual"] img {padding:6%;box-sizing:border-box}
+[data-showcase="pet"] .art-image {background:linear-gradient(150deg,#fff,#def6fc)}
+.art-tile .art-image i {
+  display:grid;place-items:center;position:absolute;right:6px;bottom:6px;
+  width:25px;height:25px;background:#fff;border-radius:50%;color:#0b7099;
+  box-shadow:0 1px 6px #182d5524;
+}
+.art-image i:before,.art-image i:after {content:"";width:11px;height:1.5px;background:currentColor;grid-area:1/1}
+.art-image i:after {transform:rotate(90deg)}
+.stellar-page [data-showcase="motion"] .art-tile {cursor:pointer}
+[data-showcase="motion"] .art-image i {width:38px;height:38px;right:10px;bottom:10px}
+[data-showcase="motion"] i:before {width:12px;height:14px;margin-left:3px;clip-path:polygon(0 0,100% 50%,0 100%)}
+[data-showcase="motion"] i:after {display:none}
+@media (hover:hover) {
+  .art-tile:hover .art-image {border-color:#0397bd}
+  .art-tile:hover i {background:#007fa9;color:white}
+}
+.stellar-page .showcase-section {
+  padding:clamp(48px,5.5vw,82px) max(4%,calc((100% - 1080px)/2));
+  text-align:center;scroll-margin-top:80px;background:#fff;color:#18335b;
+}
+.stellar-page #logos {background:#eefaff}
+.showcase-section header {display:block;position:static;margin:0 auto 28px;background:transparent}
+.showcase-section header span {
+  display:block;font:800 clamp(36px,4.2vw,60px)/1.1 var(--jp);letter-spacing:-.04em;
+  transform:skewX(-8deg);width:max-content;margin:0 auto 10px;position:relative;isolation:isolate;
+}
+.showcase-section header span:after {content:"";position:absolute;inset:-.1em -.7em -.17em -.53em;background:url(trail.svg) center/100% 100% no-repeat;z-index:-1}
+.stellar-page main .showcase-section h2 {font:700 17px/1.6 var(--jp)!important;letter-spacing:.09em!important;text-align:center!important;color:#18335b;margin:0}
+.stellar-page .showcase-section p {margin:14px auto 0;font:500 15px/1.9 var(--jp);color:#364e69;text-wrap:balance}
+.stellar-page .feature-list {max-width:920px;gap:16px}
+.stellar-page #actions .feature-list {--cols:2;max-width:580px;gap:24px}
+.stellar-page .showcase-section .collection-link {
+  margin:28px auto 0;display:inline-flex;align-items:center;gap:18px;text-decoration:none;
+  font:700 15px/1.4 var(--jp);color:#075c80;min-height:48px;
+}
+.collection-link svg {width:36px;height:36px;border-radius:50%;color:white;background:#007fa9}
+.collection-link:hover svg {background:#19345c}
+html:has(.art-viewer[open]) {overflow:hidden}
+.stellar-page dialog.art-viewer {
+  position:fixed;background:white;width:min(90vw,760px);max-width:none;max-height:92dvh;
+  margin:auto;padding:0;border:0;border-radius:16px;color:#18335b;box-shadow:0 10px 60px #16223e35;
+}
+.art-viewer::backdrop {background:rgb(11 26 49/.78)}
+.art-viewer>div {display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 20px}
+.stellar-page .art-viewer h2 {font:700 16px/1.5 var(--jp);margin:0;color:inherit}
+.art-viewer button {background:none;border:none;cursor:pointer;width:44px;height:44px;color:inherit;font:30px/1 sans-serif}
+.art-viewer figure {margin:0;display:grid;place-items:center}
+.art-viewer figure>* {display:block;max-width:100%;max-height:calc(90dvh - 60px);object-fit:contain}
+.art-viewer img {padding:5%;box-sizing:border-box}
+.art-viewer video {width:100%;aspect-ratio:1}
+@media(max-width:860px){
+ .stellar-page .portfolio-listing .works-kind-nav {grid-template-columns:repeat(3,minmax(0,1fr));margin:22px auto 12px;gap:7px}
+ .stellar-page .portfolio-listing .works-kind-nav a {font-size:clamp(11px,3.2vw,14px);min-height:42px;letter-spacing:0}
+ .stellar-page .portfolio-listing [data-category] .catalog-grid,.stellar-page .feature-list,.stellar-page #actions .feature-list {--cols:2;gap:16px 10px}
+ .stellar-page .art-tile {gap:6px}
+ [data-showcase="logo"] .art-image {aspect-ratio:1.55}
+ .art-tile .art-image i {right:4px;bottom:4px;width:20px;height:20px}
+ [data-showcase="motion"] .art-image i {width:33px;height:33px;right:8px;bottom:8px}
+ .stellar-page .showcase-section p {max-width:26em;font-size:14px}
+ .stellar-page main .showcase-section h2 {font-size:15px!important}
+ .showcase-section header {margin-bottom:20px}
+ .stellar-page .showcase-section .collection-link {margin-top:16px}
+}

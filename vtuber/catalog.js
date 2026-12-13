@@ -3,6 +3,9 @@
   const api = window.StellarCatalog;
   const data = window.STELLAR_WORKS;
   if (!shell || !api || !data) return;
+  const showcase = window.StellarShowcase;
+  const kinds = [...shell.querySelectorAll('.works-kind-nav a')];
+  const original = kinds.find(link => link.hasAttribute('aria-current'));
   const isMini = shell.dataset.catalogKind === "mini";
   const artworks = (isMini ? data.mini_works : data.works) || [];
   const grid = shell.querySelector("[data-catalog-grid]");
@@ -118,10 +121,15 @@
     const params = new URLSearchParams(location.hash.slice(1));
     const gender = params.get("gender") || "all";
     const selectedGenre = params.get('genre') || 'all';
+    const category = params.get('category');
+    if (showcase && Object.hasOwn(showcase.collections, category)) {
+      return {category, gender: 'all', genre: 'all', query: ''};
+    }
     return { gender: Object.hasOwn(api.labels, gender) ? gender : "all", genre: Object.hasOwn(api.genres, selectedGenre) ? selectedGenre : 'all', query: params.get("q") || "" };
   }
   function writeState() {
     const params = new URLSearchParams();
+    if (state.category) params.set('category', state.category);
     if (state.gender !== "all") params.set("gender", state.gender);
     if (state.genre !== 'all') params.set('genre', state.genre);
     if (state.query) params.set("q", state.query);
@@ -184,6 +192,21 @@
     pending = null;
     observer?.disconnect();
     grid.removeAttribute('aria-busy');
+    kinds.forEach(link => link.removeAttribute('aria-current'));
+    const active = state.category ? kinds.find(link => link.dataset.kind === state.category) : original;
+    active.setAttribute('aria-current', 'page');
+    if (state.category) {
+      shell.dataset.category = grid.dataset.showcase = state.category;
+      matches = showcase.collections[state.category];
+      grid.replaceChildren(...matches.map(entry => showcase.tile(state.category, entry)));
+      shown = matches.length;
+      empty.hidden = clear.hidden = true;
+      updateStatus();
+      measure();
+      return;
+    }
+    delete shell.dataset.category;
+    delete grid.dataset.showcase;
     matches = api.select(artworks.filter(w => (isMini ? w.mini_asset : w.fullbody_asset) && w.art_frame), state.gender, state.query, state.genre);
     shown = 0;
     grid.replaceChildren();
@@ -195,7 +218,7 @@
   }
   function updateStatus() {
     status.hidden = false;
-    status.textContent = `${matches.length}件中 ${shown}件を表示`;
+    status.textContent = state.category ? `全${shown}件` : `${matches.length}件中 ${shown}件を表示`;
     syncProgress();
     more.hidden = shown >= matches.length;
     moreButton.disabled = false;
