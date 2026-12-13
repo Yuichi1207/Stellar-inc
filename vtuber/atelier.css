@@ -397,7 +397,7 @@ body.stellar-page .design-preview{cursor:pointer}
 .stellar-page .portfolio-listing .catalog-controls:not([hidden]){
   grid-column:1/-1;display:grid;align-items:center;grid-template-columns:1.1fr 1fr .85fr;gap:14px;margin:0 0 18px
 }
-.stellar-page .portfolio-listing .works-filters{display:grid;grid-column:auto;grid-template-columns:repeat(4,1fr);gap:0;margin:0;border-radius:8px;background:#eaf5fb;padding:4px}
+.stellar-page .portfolio-listing .works-filters{display:grid;grid-column:auto;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;border-radius:8px;background:#eaf5fb;padding:4px}
 .stellar-page .view-options{display:flex;justify-content:end;gap:0;grid-column:2;background:#eaf5fb;border-radius:8px;padding:4px}
 .stellar-page #samples .view-options{margin:22px 0 0}
 .stellar-page .portfolio-listing button.works-filter,.stellar-page .view-options button{
@@ -528,6 +528,7 @@ body.stellar-page .design-preview{cursor:pointer}
   .stellar-page .portfolio-listing .works-kind-nav a{font-size:14px}
   .stellar-page .portfolio-listing .catalog-controls:not([hidden]){grid-template-columns:100%;gap:7px;margin-bottom:10px}
   .stellar-page .portfolio-listing .works-filters{gap:0}
+  .stellar-page .portfolio-listing .works-filters button.works-filter{min-width:0;padding:0 1px}
   .stellar-page .portfolio-listing button.works-filter,.stellar-page .view-options button{min-height:36px;font-size:13px;padding:0 5px;min-width:56px}
   .stellar-page .portfolio-listing .catalog-status{font-size:12px}
   .stellar-page .portfolio-listing .catalog-search,.stellar-page .portfolio-listing .catalog-genre-field select{height:42px;min-height:42px;font-size:16px}

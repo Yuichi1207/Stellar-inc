@@ -1,5 +1,5 @@
 (() => {
-  const labels = { all: "すべて", male: "男性", female: "女性", other: "その他" };
+  const labels = { all: "すべて", male: "男性", female: "女性", neutral: "中性的", other: "その他" };
   const requestedGender = new URLSearchParams(window.location.search).get("gender");
   const initialGender = Object.hasOwn(labels, requestedGender) ? requestedGender : "all";
 
@@ -14,7 +14,7 @@
     const applyFilter = (gender) => {
       let visibleCount = 0;
       items.forEach((item) => {
-        const value = ["male", "female"].includes(item.dataset.workGender) ? item.dataset.workGender : "other";
+        const value = item.dataset.workGender;
         const visible = gender === "all" || value === gender;
         item.hidden = !visible;
         if (visible) visibleCount += 1;
