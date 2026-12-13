@@ -8,6 +8,9 @@
 <link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=a1896844600f">
 <script defer src="/nav.js?v=99fb02104c15"></script>
+<link rel="stylesheet" href="/philosophy/cover.css?v=3b91c8a009dc">
+<script defer src="/philosophy/cover.js?v=12dc55b090ae"></script>
+<script defer src="/company-pages.js?v=a1c1b2544fa3"></script>
 <title>私たちのチーム｜ステラー株式会社</title>
 <meta name="description" content="大阪と上海を拠点に、中国のクリエイターと連携するステラーのチーム。事業開発、企画・制作管理、キャラクターデザイン、Live2D・映像制作の役割をご紹介します。">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -59,13 +62,23 @@
 <div class="row"><span class="brand"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Stellar</span><button class="close" aria-label="メニューを閉じる" autofocus></button></div>
 <nav><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><div class="subnav"><a href="/vtuber/">VTuber制作</a><a href="/#contents">自社IPの企画・展開</a></div><a href="/company.html" aria-current="location">会社案内<small lang="en">Company</small></a><div class="subnav"><a href="/philosophy/#top">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/" aria-current="page">私たちのチーム</a><a href="/company.html">会社概要</a></div></nav>
 </dialog>
-<main class="night teamwork" id="top" aria-labelledby="team-title">
+<main>
+<section class="subhero company-title" id="top">
+<picture class="summit" aria-hidden="true">
+  <source media="(max-width:600px) and (prefers-reduced-motion:no-preference)" srcset="/art/spire-flight-small.jpg">
+  <source media="(prefers-reduced-motion:no-preference)" srcset="/art/spire-flight.jpg">
+  <img src="/art/spire-wide.webp" width="2560" height="1080" alt="" fetchpriority="high">
+</picture>
+<video class="summit" id="cover-movie" muted playsinline loop preload="none" aria-hidden="true"
+  data-mobile="/art/spire-flight-small.mp4" data-desktop="/art/spire-flight.mp4"></video>
+<button type="button" class="cover-toggle" aria-controls="cover-movie" aria-label="背景動画を再生" hidden></button>
+<div class="inner"><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Our Team</span><h1 id="team-title">私たちのチーム</h1></div>
+</section>
 <nav class="company-pages" aria-label="会社案内"><a href="/philosophy/#top">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/" aria-current="page">私たちのチーム</a><a href="/company.html">会社概要</a></nav>
+<div class="night teamwork" aria-labelledby="team-title">
 <div class="inner">
 <div class="team-intro">
 <div>
-<span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Our Team</span>
-<h1 id="team-title">私たちのチーム</h1>
 <p class="team-lead">中国と日本をつなぐ、<br>グローバルクリエイティブチーム。</p>
 <p>大阪と上海を拠点に、中国のクリエイターと連携しています。キャラクターデザインからイラスト、Live2D、アニメーションまで、各分野の専門家が力を合わせて作品を世界に届けます。</p>
 </div>
@@ -95,6 +108,7 @@
 <h2><span lang="en">Animation</span>Live2D・映像制作</h2>
 <p>Live2Dでまばたきや髪の揺れを表現し、映像ではしぐさや間の取り方まで演出します。</p>
 </section>
+</div>
 </div>
 </div>
 </main>

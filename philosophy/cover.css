@@ -6,15 +6,15 @@
 @media(max-width:360px){
   .company-title{--flight-position:38% 55%}
 }
-.company-title video.summit{
+.subhero video.summit{
   object-fit:cover;
   object-position:var(--flight-position);
   opacity:0;
 }
 @media(prefers-reduced-motion:no-preference){
-  .company-title .summit img{object-position:var(--flight-position)}
+  .subhero .summit img{object-position:var(--flight-position)}
 }
-.company-title video.ready{opacity:1}
+.subhero video.ready{opacity:1}
 .cover-toggle{
   position:absolute;
   right:clamp(10px,3vw,56px);
@@ -52,4 +52,37 @@
   border:0;
   border-inline:2px solid;
   transform:none;
+}
+
+/* The other three pages keep the compact title area. */
+.company-title #team-title{font-size:clamp(24px,3.5vw,52px)}
+.company-pages + .teamwork{padding-top:clamp(42px,5.5vw,84px)}
+.team-intro .team-lead{margin-top:0}
+@media(max-width:600px){
+  .company-title #team-title{font-size:clamp(17px,5.35vw,30px)}
+}
+
+/* The overview opens out to the original panorama height. */
+.company-panorama{--flight-position:65% 50%}
+@media(max-width:560px){
+  .company-panorama{--flight-position:68% 50%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .subhero.switching{transition:min-height .78s cubic-bezier(.22,.7,.24,1),padding .78s cubic-bezier(.22,.7,.24,1)}
+  .subhero.switching video.summit,.subhero.switching .summit img{transition:object-position .78s cubic-bezier(.22,.7,.24,1)}
+  .company-panorama .identity{animation:reveal-intro .48s .22s ease-out backwards}
+  @keyframes reveal-intro{from{opacity:0;transform:translateY(12px)}}
+}
+@media(max-width:560px){
+  .company-panorama .identity{
+    position:absolute;
+    left:7.5%;
+    bottom:7%;
+    margin:0;
+  }
+  .company-panorama::before{
+    background:linear-gradient(180deg,#07112e88,transparent 45%,transparent 62%,#090f28e0),
+      radial-gradient(ellipse 85% 50% at 0 88%,#0a1230cd,transparent),
+      radial-gradient(ellipse 65% 45% at 5% 18%,#06102dc2,transparent);
+  }
 }

@@ -1,5 +1,5 @@
 (() => {
-  const movie = document.querySelector('.company-title video');
+  const movie = document.getElementById('cover-movie');
   const toggle = document.querySelector('.cover-toggle');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = matchMedia('(max-width: 600px)');

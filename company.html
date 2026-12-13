@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#141831">
 <script>
 function openCompanySection() {
+  if (!/^\/company(?:\.html|\/)?$/.test(location.pathname)) return;
   const destinations = new Map([
     ['#philosophy', '/philosophy/#top'], ['#mission', '/philosophy/#top'],
     ['#vision', '/philosophy/#vision'], ['#value', '/philosophy/#value'],
@@ -25,6 +26,9 @@ window.addEventListener('hashchange', openCompanySection);
 <link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=a1896844600f">
 <script defer src="/nav.js?v=99fb02104c15"></script>
+<link rel="stylesheet" href="/philosophy/cover.css?v=3b91c8a009dc">
+<script defer src="/philosophy/cover.js?v=12dc55b090ae"></script>
+<script defer src="/company-pages.js?v=a1c1b2544fa3"></script>
 <title>会社概要｜ステラー株式会社</title>
 <meta name="description" content="ステラー株式会社の会社案内。大阪と上海を拠点にIP・VTuber制作事業を展開する日本法人と中国法人の会社名、代表者、所在地、設立日を掲載しています。">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -79,13 +83,15 @@ window.addEventListener('hashchange', openCompanySection);
 <nav><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><div class="subnav"><a href="/vtuber/">VTuber制作</a><a href="/#contents">自社IPの企画・展開</a></div><a href="/company.html" aria-current="location">会社案内<small lang="en">Company</small></a><div class="subnav"><a href="/philosophy/#top">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html" aria-current="page">会社概要</a></div></nav>
 </dialog>
 <main>
-<section class="subhero" id="top">
+<section class="subhero company-panorama" id="top">
 <picture class="summit" aria-hidden="true">
-  <source media="(max-width: 560px)" srcset="/art/spire-phone.webp">
-  <source media="(min-width: 740px) and (max-height: 550px)" srcset="/art/spire-wide.webp">
-  <source media="(max-width: 1099px)" srcset="/art/spire-tablet.webp">
+  <source media="(max-width:600px) and (prefers-reduced-motion:no-preference)" srcset="/art/spire-flight-small.jpg">
+  <source media="(prefers-reduced-motion:no-preference)" srcset="/art/spire-flight.jpg">
   <img src="/art/spire-wide.webp" width="2560" height="1080" alt="" fetchpriority="high">
 </picture>
+<video class="summit" id="cover-movie" muted playsinline loop preload="none" aria-hidden="true"
+  data-mobile="/art/spire-flight-small.mp4" data-desktop="/art/spire-flight.mp4"></video>
+<button type="button" class="cover-toggle" aria-controls="cover-movie" aria-label="背景動画を再生" hidden></button>
 <div class="inner"><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Company</span><h1>会社案内</h1><p class="identity"><span>ステラー株式会社は、</span><span>中国と世界をつなぐ</span><span>IPエンターテインメント企業。</span></p></div>
 </section>
 <nav class="company-pages" aria-label="会社案内"><a href="/philosophy/#top">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html" aria-current="page">会社概要</a></nav>
