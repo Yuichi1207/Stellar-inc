@@ -269,3 +269,7 @@
   text-underline-offset:4px;
 }
 #inquiry .privacy-note a:hover{color:#0b3a61}
+
+#faq .reply a{color:#006991;text-decoration:underline;text-underline-offset:3px}
+#faq .reply a:only-child{display:table;margin-top:6px}
+#faq .reply a:hover{color:#113d60}

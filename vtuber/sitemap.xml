@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://stellar-inc.jp/vtuber/</loc></url>
+  <url><loc>https://stellar-inc.jp/vtuber/works</loc></url>
+  <url><loc>https://stellar-inc.jp/vtuber/mini-works</loc></url>
+  <url><loc>https://stellar-inc.jp/vtuber/live2d</loc></url>
+  <url><loc>https://stellar-inc.jp/vtuber/character-design</loc></url>
 </urlset>
