@@ -1,19 +1,34 @@
 (() => {
   const collections = {
     logo: [
+      ['minato', '月森湊'], ['fanon', 'ふぁのん'],
+      ['shibano', '柴乃一'], ['yozora', '群青よぞら'],
+      ['jin', '藤紫 仁'], ['haku', '白狐白漆'],
+      ['nanase', '七瀬わん'], ['lico', '月映りこ'],
       ['konoha', '鈴杜狐葉'], ['nodoka', '音無のどか'], ['irori', '桜庭いろり'],
       ['kurore', 'Irodori Kurore'], ['ibuki', '桜夜いぶき'], ['task', '四月一日たすく'],
       ['aura', 'AURA NOIXIA'], ['journey', '開拓民'], ['lloyd', '黒江ロイド']
     ],
     motion: [
+      ['guitar', 'ギターを弾く'], ['wave', '両手を振る'],
+      ['game', 'ゲーム機を持つ'], ['paw', 'お手をする'],
+      ['kiseru', '煙管を持つ'], ['sway', '耳を倒して首を傾げる'],
+      ['wink', 'ウインク'], ['tail', 'しっぽで顔を隠す'],
       ['heart', '両手でハート'], ['wand', '杖を持つ・しまう'],
       ['chest', '胸に手をあてる'], ['ears', '猫耳を出す']
     ],
     visual: [
+      ['meadow', '月夜の草原と羊'], ['coast', '夕暮れの海辺'],
+      ['wings', '白と黒の翼'], ['silver', '銀髪と白いしっぽ'],
+      ['street', '青いフードと黒のジャケット'], ['card', '蝶ネクタイと黒のジャケット'],
+      ['casual', '白いTシャツと長い髪'],
       ['butterfly', '蝶の羽と黒のドレス'], ['cat', '黒猫と赤いパーカー'],
       ['ribbon', '赤い衣装とツインテール'], ['black', '黒のニットと黒いパンツ']
     ],
     pet: [
+      ['witch', '星飾りのとんがり帽子'], ['bell', '鈴の首輪をつけた猫'],
+      ['bud', '葉っぱを背負った相棒'], ['snow', '肩に乗る白狐'],
+      ['otter', 'カワウソとスライム'],
       ['fox', '肩に乗るキツネ'], ['dragon', '宙に浮かぶ黒龍'], ['bear', '兜をかぶった相棒'],
       ['green', '小さな緑のドラゴン'], ['hamster', '肩に乗るハムスター']
     ]
@@ -48,6 +63,8 @@
   function tile(kind, [key, title]) {
     const video = kind === 'motion';
     const item = document.createElement('li');
+    if (kind === 'visual' && ['meadow', 'coast'].includes(key)) item.className = 'art-landscape';
+    if (kind === 'logo' && ['lico', 'haku'].includes(key)) item.className = 'art-pastel';
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'art-tile';
