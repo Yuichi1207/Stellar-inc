@@ -14,6 +14,8 @@ if (location.hash === '#mission' || location.hash === '#philosophy') {
 <link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=27290e2ec1de">
 <script defer src="/nav.js?v=99fb02104c15"></script>
+<link rel="stylesheet" href="/philosophy/cover.css?v=124e23a4663a">
+<script defer src="/philosophy/cover.js?v=448e924ad4bf"></script>
 <title>企業理念｜ステラー株式会社</title>
 <meta name="description" content="ステラー株式会社のミッション、ビジョン、バリュー。中国のクリエイターとともに、世界中で愛されるキャラクターIPを発掘・創出し、世界へ届けます。">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -70,8 +72,13 @@ if (location.hash === '#mission' || location.hash === '#philosophy') {
 <main>
 <section class="subhero company-title" id="top">
 <picture class="summit" aria-hidden="true">
+  <source media="(max-width:600px) and (prefers-reduced-motion:no-preference)" srcset="/art/spire-loop-small.jpg">
+  <source media="(prefers-reduced-motion:no-preference)" srcset="/art/spire-loop.jpg">
   <img src="/art/spire-wide.webp" width="2560" height="1080" alt="" fetchpriority="high">
 </picture>
+<video class="summit" id="cover-movie" muted playsinline loop preload="none" aria-hidden="true"
+  data-mobile="/art/spire-loop-small.mp4" data-desktop="/art/spire-loop.mp4"></video>
+<button type="button" class="cover-toggle" aria-controls="cover-movie" aria-label="背景動画を再生" hidden></button>
 <div class="inner"><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Philosophy</span><h1>企業理念</h1></div>
 </section>
 <nav class="company-pages" aria-label="会社案内"><a href="/philosophy/#top" aria-current="page">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html">会社概要</a></nav>

@@ -1,0 +1,48 @@
+/* Keep both layers on the same crop as the still cover. */
+.company-title video.summit{
+  object-fit:cover;
+  object-position:65% 47%;
+  opacity:0;
+}
+@media(max-width:600px){
+  .company-title video.summit{object-position:65% 55%}
+}
+.company-title video.ready{opacity:1}
+.cover-toggle{
+  position:absolute;
+  right:clamp(10px,3vw,56px);
+  bottom:clamp(6px,1vw,18px);
+  width:44px;
+  height:44px;
+  color:#fffaf0;
+  border-radius:50%;
+}
+.cover-toggle::before,.cover-toggle::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  margin:auto;
+}
+.cover-toggle::before{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  border:1px solid #fffaf080;
+  background:#10152dc9;
+}
+.cover-toggle:hover::before{background:#111530}
+.cover-toggle::after{
+  width:0;
+  height:0;
+  border-block:6px solid transparent;
+  border-left:9px solid;
+  transform:translateX(1px);
+}
+.cover-toggle.playing::after{
+  box-sizing:content-box;
+  width:4px;
+  height:10px;
+  border:0;
+  border-inline:2px solid;
+  transform:none;
+}
