@@ -16,7 +16,7 @@
     heading.textContent = confirm ? 'ご相談内容の確認' : '制作のご相談';
     form.hidden = confirm;
     dialog.dataset.stage = confirm ? 'review' : 'input';
-    dialog.querySelector('#how').hidden = confirm;
+    dialog.querySelector('#how').textContent = confirm ? 'メールアドレスとご相談内容をご確認ください。修正する場合は「入力に戻る」を押してください。' : 'ご相談を受け付けた後、メールでDiscordへの参加方法をご案内します。';
     review.hidden = !confirm;
     status.textContent = '';
     dialog.scrollTop = 0;
@@ -34,11 +34,12 @@
     payload = Object.fromEntries(new FormData(form));
     const list = review.querySelector('dl');
     list.replaceChildren();
-    for (const label of form.querySelectorAll('label')) {
+    const fields = {service:'ご希望の制作内容',client:'お名前・活動名',discord:'Discordユーザー名',email:'メールアドレス',message:'ご相談内容'};
+    for (const [name,title] of Object.entries(fields)) {
       const term = document.createElement('dt');
-      term.textContent = label.firstChild.textContent;
+      term.textContent = title;
       const value = document.createElement('dd');
-      value.textContent = label.lastElementChild.value.trim() || '未入力';
+      value.textContent = payload[name].trim() || '未入力';
       list.append(term,value);
     }
     show(true);
@@ -58,7 +59,7 @@
       heading.textContent = 'ご相談を受け付けました';
       dialog.dataset.stage = 'done';
       dialog.scrollTop = 0;
-      dialog.querySelector('#how').hidden = false;
+      dialog.querySelector('#how').textContent = 'お問い合わせありがとうございます。内容を確認し、ご入力いただいたメールアドレスへDiscordへの参加方法をご案内します。';
       heading.focus();
     } catch {
       status.textContent = '送信を確認できませんでした。入力内容はこの画面に残っています。';

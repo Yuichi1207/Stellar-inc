@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="980" viewBox="0 0 1440 980" fill="none">
+  <defs>
+    <pattern id="paper" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#62c8ee" opacity=".3"/></pattern>
+    <path id="spark" d="M4-27Q2-3 25-2Q3 2-4 27Q-3 3-25 2Q-2-2 4-27"/>
+  </defs>
+  <path d="M0 0h398Q93 80 0 256ZM1440 980h-330q244-83 330-278Z" fill="#e4faff"/>
+  <path d="M0 0h510Q153 61 0 314ZM1440 980h-405q290-67 405-361Z" fill="url(#paper)"/>
+  <g stroke="#49c9ef" opacity=".24">
+    <path d="M0 423Q68 68 813 0M1440 512Q1384 861 673 980"/>
+    <path d="M0 442Q71 68 813 0M1440 531Q1384 861 673 980" stroke-width="3"/>
+  </g>
+  <use href="#spark" x="82" y="269" fill="#86ddf5"/>
+  <use href="#spark" x="1338" y="762" fill="#ffce62"/>
+  <use href="#spark" transform="translate(1317 129) scale(.6)" fill="#94e1f6"/>
+  <use href="#spark" transform="translate(135 800) scale(.6)" fill="#ffcf60"/>
+</svg>

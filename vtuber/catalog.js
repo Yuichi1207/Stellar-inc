@@ -45,6 +45,7 @@
   function card(work, index) {
     const item = document.createElement("li");
     item.className = "paired-work-card fullbody-card" + (isMini ? " mini-work-card" : "");
+    if (work.accent) item.style.setProperty("--mat", work.accent);
     const link = document.createElement("a");
     link.className = "paired-work-link";
     link.href = prefix + (work.detail_url || "works/" + work.id + ".html");
@@ -56,6 +57,7 @@
     frame.style.cssText = `--art-aspect:${f.aspect};--art-width:${f.width}%;--art-left:${f.left}%;--art-top:${f.top}%;--art-scale:${f.scale};`;
     const image = document.createElement("img");
     image.className = "fullbody-framed-image";
+    if (work.paper) image.dataset.paper = "";
     image.src = prefix + (isMini ? work.mini_thumb || work.mini_asset : work.fullbody_thumb || work.fullbody_asset);
     image.alt = isMini ? (work.character_name ? work.character_name + "のミニキャラ" : "ミニキャラ：" + (work.features || "キャラクターイラスト").split(/[。、]/).slice(0,3).join("、")) : work.title + "の全身イラスト";
     image.loading = index < 4 ? "eager" : "lazy";
@@ -103,7 +105,7 @@
   }
   function updateStatus() {
     status.hidden = false;
-    status.textContent = `${api.labels[state.gender]}${state.genre !== 'all' ? ` ／ ${api.genres[state.genre]}` : ''} ${matches.length}件${matches.length ? `（${shown}件を表示）` : ''}${state.query ? ` ／「${state.query}」` : ""}`;
+    status.textContent = `${matches.length}件中 ${shown}件を表示`;
     more.hidden = shown >= matches.length;
     moreButton.disabled = false;
     moreButton.textContent = 'さらに表示';
