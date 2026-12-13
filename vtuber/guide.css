@@ -245,3 +245,27 @@
   #inquiry .brief-art img{width:175%;left:-47%;top:36px}
   .plates:not(:has([aria-pressed=true])) [data-art=pink]{flex-grow:1.18}
 }
+
+#inquiry .brief-fields .privacy-note{
+  grid-column:1/-1;
+  margin:0;
+  padding:12px 16px 8px;
+  border-left:3px solid #67cbe6;
+  border-radius:0 8px 8px 0;
+  background:#f1f9fd;
+  color:#35556c;
+  font:400 13px/1.75 var(--jp);
+  letter-spacing:.015em;
+  text-align:left;
+}
+#inquiry .privacy-note a{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  gap:6px;
+  color:#006993;
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+#inquiry .privacy-note a:hover{color:#0b3a61}

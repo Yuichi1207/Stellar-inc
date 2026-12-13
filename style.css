@@ -459,3 +459,12 @@ dialog nav a:active{background:#ffffff18;color:var(--gold)}
 @media(max-width:360px){
  .team-link .feature h2{font-size:18px}
 }
+
+/* Keep legal navigation on its own line on narrow screens. */
+.legal small{order:-1}
+.legal a[href="/privacy/"]{margin-left:auto;margin-right:clamp(24px,4vw,64px)}
+@media(max-width:640px){
+  .legal{flex-wrap:wrap}
+  .legal a[href="/privacy/"]{margin:0}
+  .legal small{order:1;width:100%;margin-top:10px;color:#d1d1df}
+}

@@ -1,0 +1,73 @@
+.policy-hero{
+  isolation:isolate;position:relative;overflow:hidden;
+  background:#141831;color:#fffaf0;
+  display:flex;align-items:center;
+  min-height:clamp(330px,31vw,535px);
+  padding-top:calc(var(--bar) + env(safe-area-inset-top))
+}
+.policy-hero:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,#07102cc9,transparent 40%),linear-gradient(95deg,#0d1836e3,#17214293 40%,transparent 69%)
+}
+.policy-hero .summit img{object-position:62% 46%}
+.policy-hero .inner{text-shadow:0 2px 12px #0c122e88}
+.policy-hero .tag{color:var(--gold)}
+.policy-hero h1{font:400 clamp(32px,3.65vw,58px)/1.5 var(--serif);letter-spacing:.065em;font-feature-settings:"palt";margin-top:12px}
+.policy-layout{
+  display:grid;grid-template-columns:22% minmax(0,1fr);gap:9%;
+  padding-block:clamp(54px,6.2vw,105px) clamp(75px,8vw,140px)
+}
+.policy-index{position:sticky;top:calc(var(--bar) + 38px + env(safe-area-inset-top))}
+.policy-index nav{display:grid;gap:0;margin-top:20px;font-size:14px;letter-spacing:.02em}
+.policy-index a{
+  display:flex;align-items:center;gap:14px;
+  min-height:56px;border-top:1px solid var(--line2)
+}
+.policy-index a:last-child{border-bottom:1px solid var(--line2)}
+.policy-index a span{color:#8a6030;font:italic 16px var(--latin)}
+.policy-index a:hover,.policy-index a:focus-visible{color:#885621;text-decoration:underline;text-underline-offset:5px}
+.policy-layout article{min-width:0;margin:0;padding:0;border:none}
+.policy-layout article p,.policy-layout li,.policy-layout address{font:400 clamp(15px,1.1vw,16px)/2 var(--sans);letter-spacing:.035em;color:#33364b}
+.policy-layout .policy-lead{font:400 clamp(17px,1.35vw,21px)/2 var(--serif);color:var(--ink)}
+.policy-layout section{
+  border-top:1px solid var(--line2);margin-top:44px;padding-top:35px;
+  scroll-margin-top:calc(var(--bar) + env(safe-area-inset-top) + 10px)
+}
+.policy-layout h2{font:400 clamp(23px,2vw,30px)/1.55 var(--serif);letter-spacing:.04em;display:flex;align-items:baseline;gap:17px;margin:0 0 22px;font-feature-settings:"palt"}
+.policy-layout h2 span{font:italic .74em var(--latin);color:#865c28}
+.policy-layout h3{font:600 16px/1.7 var(--sans);margin:24px 0 6px;letter-spacing:.02em}
+.policy-layout ul{padding-left:1.3em;margin:1em 0}
+.policy-layout li+li{margin-top:12px}
+.policy-layout li::marker{color:#956932}
+.policy-layout li a{color:#72451c;text-decoration:underline;text-underline-offset:4px}
+.policy-layout li a:hover{color:#12182d}
+.policy-layout address{border-left:2px solid #b88a50;margin-top:25px;padding:3px 0 3px 24px}
+.policy-layout address strong{font:400 21px/1.7 var(--serif);color:var(--ink)}
+.policy-layout address span{display:block}
+.policy-layout address span:last-child{font-size:13px;margin-top:6px}
+.policy-layout .policy-date{font-size:13px;text-align:right;margin-top:42px;color:#575563}
+@media(max-height:555px){.policy-index{position:static}}
+@media(max-width:920px){
+  .policy-layout{display:block;max-width:685px;padding-top:34px}
+  .policy-index{position:static;margin-bottom:32px}
+  .policy-index nav{grid-template-columns:1fr 1fr;column-gap:5%;margin-top:14px}
+  .policy-index a{min-height:48px;gap:10px}
+  .policy-index a:nth-last-child(2){border-bottom:1px solid var(--line2)}
+}
+@media(max-width:600px){
+  .policy-layout,.policy-hero .inner{width:88%}
+  .policy-hero{min-height:clamp(280px,75vw,359px);padding:calc(var(--bar) + env(safe-area-inset-top) + 12px) 0 32px;align-items:flex-end}
+  .policy-hero .summit img{object-position:center 21%}
+  .policy-hero:before{background:linear-gradient(180deg,#081533ac,transparent 35%,#10122a3b 51%,#0a1230e8)}
+  .policy-hero .inner{margin:0 auto}
+  .policy-hero h1{font-size:clamp(24px,7.3vw,36px);margin-top:6px}
+  .policy-index a{font-size:clamp(12px,3.45vw,14px);gap:8px;letter-spacing:0}
+  .policy-index a span{font-size:14px}
+  .policy-layout article p,.policy-layout li,.policy-layout address{font-size:15px;line-height:1.95;letter-spacing:.015em}
+  .policy-layout article .policy-lead{font-size:16px;letter-spacing:.025em}
+  .policy-layout section{margin-top:32px;padding-top:26px}
+  .policy-layout h2{font-size:clamp(19px,5.4vw,24px);gap:12px;margin-bottom:16px}
+  .policy-layout h3{font-size:15px;margin-top:18px}
+  .policy-layout address{padding-left:15px;font-size:14px}
+  .policy-layout .policy-date{font-size:12px}
+}

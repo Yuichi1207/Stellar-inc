@@ -1,4 +1,12 @@
 (() => {
+  // Individual portfolio pages share this footer across both catalogs.
+  const footerNav=document.querySelector('.stellar-footer nav');
+  if (footerNav && !footerNav.querySelector('a[href^="/privacy"]')) {
+    const policy=document.createElement('a');
+    policy.href='/privacy/';
+    policy.textContent='プライバシーポリシー';
+    footerNav.append(policy);
+  }
   const menu=document.querySelector('.menu-toggle');
   const nav=document.querySelector('.site-nav');
   // The common preview script owns menu state and Escape.
