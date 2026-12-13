@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141831">
+<script>
+// Older company links skipped the cover image.
+if (location.hash === '#mission' || location.hash === '#philosophy') {
+  history.replaceState(history.state, '', '#top');
+}
+</script>
 <link rel="icon" href="/art/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=032b17b46f4d">
@@ -33,7 +39,7 @@
 <a href="/company.html" aria-current="location">会社案内<small lang="en">Company</small></a>
 <button class="nav-toggle" aria-label="会社案内のサブメニュー" aria-controls="nav-company" aria-expanded="false" hidden></button>
 <div class="nav-panel" id="nav-company" hidden>
-<a href="/philosophy/" aria-current="page">企業理念</a>
+<a href="/philosophy/#top" aria-current="page">企業理念</a>
 <a href="/profile/">代表紹介</a>
 <a href="/team/">私たちのチーム</a>
 <a href="/company.html">会社概要</a>
@@ -59,7 +65,7 @@
 </header>
 <dialog id="nav" aria-label="メニュー" class="night">
 <div class="row"><span class="brand"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Stellar</span><button class="close" aria-label="メニューを閉じる" autofocus></button></div>
-<nav><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><div class="subnav"><a href="/vtuber/">VTuber制作</a><a href="/#contents">自社IPの企画・展開</a></div><a href="/company.html" aria-current="location">会社案内<small lang="en">Company</small></a><div class="subnav"><a href="/philosophy/" aria-current="page">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html">会社概要</a></div></nav>
+<nav><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><div class="subnav"><a href="/vtuber/">VTuber制作</a><a href="/#contents">自社IPの企画・展開</a></div><a href="/company.html" aria-current="location">会社案内<small lang="en">Company</small></a><div class="subnav"><a href="/philosophy/#top" aria-current="page">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html">会社概要</a></div></nav>
 </dialog>
 <main>
 <section class="subhero company-title" id="top">
@@ -68,7 +74,7 @@
 </picture>
 <div class="inner"><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Philosophy</span><h1>企業理念</h1></div>
 </section>
-<nav class="company-pages" aria-label="会社案内"><a href="/philosophy/" aria-current="page">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html">会社概要</a></nav>
+<nav class="company-pages" aria-label="会社案内"><a href="/philosophy/#top" aria-current="page">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html">会社概要</a></nav>
 <section class="paper" id="philosophy" aria-label="企業理念">
 <div class="inner principles">
 <section class="statement" id="mission">

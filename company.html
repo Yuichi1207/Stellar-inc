@@ -7,7 +7,7 @@
 <script>
 function openCompanySection() {
   const destinations = new Map([
-    ['#philosophy', '/philosophy/'], ['#mission', '/philosophy/#mission'],
+    ['#philosophy', '/philosophy/#top'], ['#mission', '/philosophy/#top'],
     ['#vision', '/philosophy/#vision'], ['#value', '/philosophy/#value'],
     ['#profile', '/profile/'], ['#founder-title', '/profile/'], ['#team', '/team/']
   ]);
@@ -50,7 +50,7 @@ window.addEventListener('hashchange', openCompanySection);
 <a href="/company.html" aria-current="location">会社案内<small lang="en">Company</small></a>
 <button class="nav-toggle" aria-label="会社案内のサブメニュー" aria-controls="nav-company" aria-expanded="false" hidden></button>
 <div class="nav-panel" id="nav-company" hidden>
-<a href="/philosophy/">企業理念</a>
+<a href="/philosophy/#top">企業理念</a>
 <a href="/profile/">代表紹介</a>
 <a href="/team/">私たちのチーム</a>
 <a href="/company.html" aria-current="page">会社概要</a>
@@ -76,7 +76,7 @@ window.addEventListener('hashchange', openCompanySection);
 </header>
 <dialog id="nav" aria-label="メニュー" class="night">
 <div class="row"><span class="brand"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Stellar</span><button class="close" aria-label="メニューを閉じる" autofocus></button></div>
-<nav><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><div class="subnav"><a href="/vtuber/">VTuber制作</a><a href="/#contents">自社IPの企画・展開</a></div><a href="/company.html" aria-current="location">会社案内<small lang="en">Company</small></a><div class="subnav"><a href="/philosophy/">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html" aria-current="page">会社概要</a></div></nav>
+<nav><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><div class="subnav"><a href="/vtuber/">VTuber制作</a><a href="/#contents">自社IPの企画・展開</a></div><a href="/company.html" aria-current="location">会社案内<small lang="en">Company</small></a><div class="subnav"><a href="/philosophy/#top">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html" aria-current="page">会社概要</a></div></nav>
 </dialog>
 <main>
 <section class="subhero" id="top">
@@ -88,7 +88,7 @@ window.addEventListener('hashchange', openCompanySection);
 </picture>
 <div class="inner"><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Company</span><h1>会社案内</h1><p class="identity"><span>ステラー株式会社は、</span><span>中国と世界をつなぐ</span><span>IPエンターテインメント企業。</span></p></div>
 </section>
-<nav class="company-pages" aria-label="会社案内"><a href="/philosophy/">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html" aria-current="page">会社概要</a></nav>
+<nav class="company-pages" aria-label="会社案内"><a href="/philosophy/#top">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html" aria-current="page">会社概要</a></nav>
 <section class="night overview" id="overview"><span id="overview-title" aria-hidden="true" style="position:absolute"></span><div class="inner"><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Overview</span><h2>会社概要</h2>
 <div class="locations">
 <div><h3>日本法人</h3><dl>
