@@ -1,11 +1,18 @@
-/* Keep both layers on the same crop as the still cover. */
+/* Keep the clock tower and the balloon clear of the title. */
+.company-title{--flight-position:65% 37%}
+@media(max-width:600px){
+  .company-title{--flight-position:45% 55%}
+}
+@media(max-width:360px){
+  .company-title{--flight-position:38% 55%}
+}
 .company-title video.summit{
   object-fit:cover;
-  object-position:65% 47%;
+  object-position:var(--flight-position);
   opacity:0;
 }
-@media(max-width:600px){
-  .company-title video.summit{object-position:65% 55%}
+@media(prefers-reduced-motion:no-preference){
+  .company-title .summit img{object-position:var(--flight-position)}
 }
 .company-title video.ready{opacity:1}
 .cover-toggle{
