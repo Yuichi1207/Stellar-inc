@@ -5,42 +5,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141831">
 <script>
-function openLegacyTeamLink() {
-  if (location.hash === '#team') location.replace('/team/');
+function openCompanySection() {
+  const destinations = new Map([
+    ['#philosophy', '/philosophy/'], ['#mission', '/philosophy/#mission'],
+    ['#vision', '/philosophy/#vision'], ['#value', '/philosophy/#value'],
+    ['#profile', '/profile/'], ['#founder-title', '/profile/'], ['#team', '/team/']
+  ]);
+  const path = destinations.get(location.hash);
+  if (path) {
+    const target = new URL(path, location.origin);
+    target.search = location.search;
+    location.replace(target.href);
+  }
 }
-openLegacyTeamLink();
-window.addEventListener('hashchange', openLegacyTeamLink);
+openCompanySection();
+window.addEventListener('hashchange', openCompanySection);
 </script>
 <link rel="icon" href="/art/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=020e5c00a08c">
+<link rel="stylesheet" href="/style.css?v=8cd9ee4a74d5">
 <script defer src="/nav.js"></script>
-<title>会社案内・代表紹介｜ステラー株式会社</title>
-<meta name="description" content="ステラー株式会社の企業理念と日本・中国の会社概要、ステラー株式会社とキャストフロー株式会社の代表取締役を務める毛利雄一の経歴をご紹介します。">
+<title>会社概要｜ステラー株式会社</title>
+<meta name="description" content="ステラー株式会社の会社案内。大阪と上海を拠点にIP・VTuber制作事業を展開する日本法人と中国法人の会社名、代表者、所在地、設立日を掲載しています。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://stellar-inc.jp/company.html">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ステラー株式会社">
-<meta property="og:title" content="会社案内・代表紹介｜ステラー株式会社">
-<meta property="og:description" content="ステラー株式会社の企業理念と日本・中国の会社概要、ステラー株式会社とキャストフロー株式会社の代表取締役を務める毛利雄一の経歴をご紹介します。">
+<meta property="og:title" content="会社概要｜ステラー株式会社">
+<meta property="og:description" content="ステラー株式会社の会社案内。大阪と上海を拠点にIP・VTuber制作事業を展開する日本法人と中国法人の会社名、代表者、所在地、設立日を掲載しています。">
 <meta property="og:url" content="https://stellar-inc.jp/company.html">
 <meta property="og:image" content="https://stellar-inc.jp/art/spire-wide.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="会社案内・代表紹介｜ステラー株式会社">
-<meta name="twitter:description" content="ステラー株式会社の企業理念と日本・中国の会社概要、ステラー株式会社とキャストフロー株式会社の代表取締役を務める毛利雄一の経歴をご紹介します。">
+<meta name="twitter:title" content="会社概要｜ステラー株式会社">
+<meta name="twitter:description" content="ステラー株式会社の会社案内。大阪と上海を拠点にIP・VTuber制作事業を展開する日本法人と中国法人の会社名、代表者、所在地、設立日を掲載しています。">
 <meta name="twitter:image" content="https://stellar-inc.jp/art/spire-wide.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://stellar-inc.jp/company.html#webpage","url":"https://stellar-inc.jp/company.html","name":"会社案内・代表紹介｜ステラー株式会社","description":"ステラー株式会社の企業理念と日本・中国の会社概要、ステラー株式会社とキャストフロー株式会社の代表取締役を務める毛利雄一の経歴をご紹介します。","inLanguage":"ja","isPartOf":{"@id":"https://stellar-inc.jp/#website"},"about":{"@id":"https://stellar-inc.jp/#organization"},"breadcrumb":{"@id":"https://stellar-inc.jp/company.html#breadcrumbs"},"mentions":{"@id":"https://castflow.jp/mouri-yuichi#person"}},{"@type":"BreadcrumbList","@id":"https://stellar-inc.jp/company.html#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"ステラー株式会社","item":"https://stellar-inc.jp/"},{"@type":"ListItem","position":2,"name":"会社案内","item":"https://stellar-inc.jp/company.html"}]},{"@type":"Person","@id":"https://castflow.jp/mouri-yuichi#person","name":"毛利 雄一","alternateName":"毛利雄一","url":"https://castflow.jp/mouri-yuichi","jobTitle":"代表取締役","worksFor":[{"@type":"Organization","@id":"https://castflow.jp/#organization","name":"キャストフロー株式会社","url":"https://castflow.jp/"},{"@type":"Organization","@id":"https://stellar-inc.jp/#organization","name":"ステラー株式会社","url":"https://stellar-inc.jp/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://stellar-inc.jp/company.html#webpage","url":"https://stellar-inc.jp/company.html","name":"会社概要｜ステラー株式会社","description":"ステラー株式会社の会社案内。大阪と上海を拠点にIP・VTuber制作事業を展開する日本法人と中国法人の会社名、代表者、所在地、設立日を掲載しています。","inLanguage":"ja","isPartOf":{"@id":"https://stellar-inc.jp/#website"},"about":{"@id":"https://stellar-inc.jp/#organization"},"breadcrumb":{"@id":"https://stellar-inc.jp/company.html#breadcrumbs"}},{"@type":"BreadcrumbList","@id":"https://stellar-inc.jp/company.html#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"ステラー株式会社","item":"https://stellar-inc.jp/"},{"@type":"ListItem","position":2,"name":"会社概要","item":"https://stellar-inc.jp/company.html"}]}]}</script>
 </head>
 <body>
 <header class="mast">
 <a href="/#top" aria-label="ステラー株式会社 トップ"><span class="brand"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Stellar</span></a>
-<nav aria-label="メイン"><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><a href="/vtuber/">VTuber制作<small lang="en">VTuber Production</small></a><a href="#top">会社案内<small lang="en">Company</small></a></nav>
+<nav aria-label="メイン"><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><a href="/vtuber/">VTuber制作<small lang="en">VTuber Production</small></a><a href="/company.html" aria-current="location">会社案内<small lang="en">Company</small></a></nav>
 <button class="menu" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><span></span></button>
 </header>
 <dialog id="nav" aria-label="メニュー" class="night">
 <div class="row"><span class="brand"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Stellar</span><button class="close" aria-label="メニューを閉じる" autofocus></button></div>
-<nav><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><div class="subnav"><a href="/vtuber/">VTuber制作</a><a href="/#contents">自社IPの企画・展開</a></div><a href="#top">会社案内<small lang="en">Company</small></a><div class="subnav"><a href="#philosophy">企業理念</a><a href="#profile">代表紹介</a><a href="/team/">私たちのチーム</a><a href="#overview">会社概要</a></div></nav>
+<nav><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><div class="subnav"><a href="/vtuber/">VTuber制作</a><a href="/#contents">自社IPの企画・展開</a></div><a href="/company.html" aria-current="location">会社案内<small lang="en">Company</small></a><div class="subnav"><a href="/philosophy/">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html" aria-current="page">会社概要</a></div></nav>
 </dialog>
 <main>
 <section class="subhero" id="top">
@@ -52,65 +62,7 @@ window.addEventListener('hashchange', openLegacyTeamLink);
 </picture>
 <div class="inner"><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Company</span><h1>会社案内</h1><p class="identity"><span>ステラー株式会社は、</span><span>中国と世界をつなぐ</span><span>IPエンターテインメント企業。</span></p></div>
 </section>
-<section class="paper" id="philosophy" aria-label="企業理念">
-<div class="inner principles">
-<section class="statement">
-<h2><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Mission</span></h2>
-<p><span>中国の優れたキャラクターIPを</span><span>発掘・創出し、世界へ届ける。</span></p>
-<div class="statement-detail">
-<p>中国の経済発展は、AIやロボット、EVといったテクノロジー産業だけにとどまりません。私たちは、中国のクリエイティブ産業にも、世界を変える大きな可能性があると考えています。</p>
-<p>約14億人の人口を抱える中国では、<span>2,200万人</span>以上が文化関連産業に従事しています。豊富な人材と高度な制作技術を背景に、優れたキャラクターや作品が次々と生まれています。</p>
-<p>しかし、その才能や作品の多くは、まだ世界に十分に知られていません。</p>
-<p>私たちは、中国のクリエイターと共に優れた作品を生み出し、まだ世界に知られていないIPを発掘し、その価値を世界市場へ届けていきます。</p>
-</div>
-</section>
-<section class="statement">
-<h2><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Vision</span></h2>
-<p><span>中国から生まれたIPが、</span><span>世界中で愛される未来をつくる。</span></p>
-<div class="statement-detail">
-<p>かつて中国は、世界の製品をつくる生産拠点として発展してきました。しかし今、中国は独自のキャラクターや物語、エンターテインメントを世界へ発信する存在へと変化しつつあります。</p>
-<p>POP MARTのLABUBUや原神の世界的な成功は、その可能性を示しています。</p>
-<p>さらに、AIの進化によって、これまでは大規模な制作会社にしか実現できなかった表現が、個人や小規模なクリエイティブチームにも可能になりつつあります。</p>
-<p>中国の膨大なクリエイター人口とAIの進化が掛け合わさることで、これから世界を魅了するIPが飛躍的に増えていくと、私たちは確信しています。</p>
-<p>中国が世界の制作拠点から、世界を代表するIPの発信地へ。</p>
-<p>ステラーは、その未来を実現する一翼を担います。</p>
-</div>
-</section>
-<section class="statement" id="value">
-<h2><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Value</span></h2>
-<div class="values">
-<section>
-<h3><span lang="en">01. Customer First</span>顧客第一</h3>
-<p>顧客の満足を、<span>すべての仕事の判断基準とする。</span></p>
-</section>
-<section>
-<h3><span lang="en">02. Respect Creators</span>クリエイターへの敬意</h3>
-<p>クリエイターの才能と創造性を尊重し、<span>公正な関係を築き、共に成長する。</span></p>
-</section>
-</div>
-</section>
-</div>
-</section>
-<section class="paper founder" id="profile"><span id="founder-title" aria-hidden="true" style="position:absolute"></span><div class="inner profile">
-<div>
-<span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Profile</span>
-<h2><span>代表取締役</span>毛利 雄一</h2>
-<p>ステラー株式会社と<a href="https://castflow.jp/" style="color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;white-space:nowrap">キャストフロー株式会社</a><span style="white-space:nowrap">の代表取締役。</span></p>
-<p>シンガポールでは、TDCXのMeta Marketing Expertとして日本市場と東南アジアの英語圏を担当。中小企業から大企業まで数百社の広告運用を支援。</p>
-<p><span style="white-space:nowrap">2019年</span>にステラー株式会社を設立。<span style="white-space:nowrap">2022年</span>に上海でIP・VTuber制作事業を立ち上げ、現地チームとともに累計<span style="white-space:nowrap">1,500件以上</span>のキャラクターを制作。<span style="white-space:nowrap">2025年</span>には上海・静安区で高級鮨店<span style="white-space:nowrap">「<a href="https://m.dianping.com/shopinfo/la2AXCVGRvj4ghLe?msource=Appshare2021&amp;utm_source=shop_share&amp;shoptype=10&amp;shopcategoryid=33924&amp;cityid=1&amp;isoversea=0&amp;m_share_platform=1" target="_blank" rel="noopener noreferrer" aria-label="晴川の店舗情報を大衆点評で見る（新しいタブで開きます）" style="color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;white-space:nowrap">晴川</a>」を開業。</span></p>
-<a class="story" href="https://note.com/yumo1207/n/ncd875d409254" target="_blank" rel="noopener noreferrer" aria-label="noteで自己紹介を読む「大きなことを成し遂げたくて何度も起業してきた話」（新しいタブで開きます）">
-<img src="/art/mori-note.jpg" width="440" height="230" loading="lazy" alt="">
-<span><small>noteで自己紹介を読む</small><strong>大きなことを成し遂げたくて<br>何度も起業してきた話</strong></span>
-</a>
-</div>
-<img src="/art/founder-portrait.jpg" width="1233" height="1275" alt="ステラー株式会社 代表取締役 毛利雄一">
-</div></section>
-<div class="more team-link">
-<a class="feature" href="/team/">
-<h2><span lang="en">Our Team</span>私たちのチーム</h2>
-<img src="/art/shanghai-osaka.svg" width="800" height="340" alt="" loading="lazy">
-</a>
-</div>
+<nav class="company-pages" aria-label="会社案内"><a href="/philosophy/">企業理念</a><a href="/profile/">代表紹介</a><a href="/team/">私たちのチーム</a><a href="/company.html" aria-current="page">会社概要</a></nav>
 <section class="night overview" id="overview"><span id="overview-title" aria-hidden="true" style="position:absolute"></span><div class="inner"><span class="tag" lang="en"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Overview</span><h2>会社概要</h2>
 <div class="locations">
 <div><h3>日本法人</h3><dl>
@@ -142,7 +94,7 @@ window.addEventListener('hashchange', openLegacyTeamLink);
 <div class="inner">
 <div class="footgrid"><div><a href="/#top" aria-label="ステラー株式会社 ホーム"><span class="brand"><svg class="spark" viewBox="-17 -17 34 34" fill="currentColor" aria-hidden="true"><path d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/><path d="M-8 -8L8 8M-8 8L8 -8" stroke="currentColor" stroke-width=".8"/></svg>Stellar</span></a>
 <p>ステラー株式会社<br>大阪府豊中市夕日丘3-12-31</p></div>
-<nav aria-label="フッター"><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><a href="/vtuber/">VTuber制作<small lang="en">VTuber Production</small></a><a href="#top">会社案内<small lang="en">Company</small></a></nav></div>
+<nav aria-label="フッター"><a href="/#top">トップ<small lang="en">Top</small></a><a href="/#business">事業内容<small lang="en">Business</small></a><a href="/vtuber/">VTuber制作<small lang="en">VTuber Production</small></a><a href="/company.html" aria-current="location">会社案内<small lang="en">Company</small></a></nav></div>
 <div class="legal"><a href="/privacy/">プライバシーポリシー</a><small>© Stellar All Rights Reserved.</small><a href="#top">ページ上部へ</a></div>
 </div>
 </footer>
