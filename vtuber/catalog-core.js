@@ -6,7 +6,8 @@
   if(!Object.hasOwn(labels,gender))gender='all';if(!Object.hasOwn(genres,genre))genre='all';
   const terms=normalize(query).split(/\s+/).filter(Boolean);
   return works.filter(work=>{
-   const category=work.gender;
+   // Keep unclassified human designs out of the mascot filter.
+   const category=work.genres?.includes('animal')?'other':work.gender==='other'?null:work.gender;
    const text=normalize([work.title,work.short_title,work.character_name,work.features,...(work.tags||[]),...(work.genres||[]).map(g=>genres[g])].join(' '));
    return (gender==='all'||category===gender)&&(genre==='all'||(work.genres||['uncategorized']).includes(genre))&&terms.every(term=>text.includes(term));
   });

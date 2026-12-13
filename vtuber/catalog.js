@@ -125,6 +125,10 @@
     if (showcase && Object.hasOwn(showcase.collections, category)) {
       return {category, gender: 'all', genre: 'all', query: ''};
     }
+    // Existing detail pages and bookmarks link to the old animal genre.
+    if (selectedGenre === 'animal') {
+      return {gender: 'other', genre: 'all', query: params.get('q') || ''};
+    }
     return { gender: Object.hasOwn(api.labels, gender) ? gender : "all", genre: Object.hasOwn(api.genres, selectedGenre) ? selectedGenre : 'all', query: params.get("q") || "" };
   }
   function writeState() {
@@ -218,7 +222,11 @@
   }
   function updateStatus() {
     status.hidden = false;
-    status.textContent = state.category ? `全${shown}件` : `${matches.length}件中 ${shown}件を表示`;
+    const count = `${matches.length}件中 ${shown}件を表示`;
+    if (state.category) status.textContent = `全${shown}件`;
+    else if (state.gender === 'other' && shown === matches.length) {
+      status.textContent = `${api.genres.animal} ${shown}件`;
+    } else status.textContent = count;
     syncProgress();
     more.hidden = shown >= matches.length;
     moreButton.disabled = false;
@@ -249,9 +257,10 @@
   if (clear) clear.addEventListener('click', () => setState({gender: 'all', genre: 'all', query: ''}));
   form.addEventListener("submit", (event) => { event.preventDefault(); setState({ ...state, query: input.value.trim() }); });
   shell.querySelector("[data-catalog-reset]").addEventListener("click", () => setState({ gender: "all", genre: 'all', query: "" }));
-  window.addEventListener("hashchange", () => { state = readState(); render(); });
-  state = readState();
-  writeState();
-  render();
+  function restoreFilters() {
+    setState(readState());
+  }
+  window.addEventListener("hashchange", restoreFilters);
+  restoreFilters();
   shell.querySelector("[data-catalog-controls]").hidden = false;
 })();
