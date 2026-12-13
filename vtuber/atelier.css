@@ -311,7 +311,8 @@ body.stellar-page{
   --sky:#00a6d9;--ocean:#006a93;--nav:#185980;
 }
 .stellar-page .stellar-header{height:82px;background:#fff;color:var(--nav);box-shadow:0 1px 0 #138eb41a}
-.stellar-page .stellar-header .site-nav a,.stellar-page .stellar-header .site-nav a[aria-current]{font-size:14px;color:var(--nav);font-weight:700}
+.stellar-page .stellar-header .site-nav a{font-size:14px}
+.stellar-page .stellar-header .site-nav a,.stellar-page .stellar-header .site-nav a[aria-current]{color:var(--nav);font-weight:700}
 .stellar-page .stellar-header .site-nav a[aria-current]{color:#028ab9}
 .stellar-page .stellar-header .site-nav a:after{height:3px;background:#51d6f7}
 .stellar-page .header-contact,.stellar-page .cover-actions a,#consultation #open-inquiry,.stellar-page .catalog-bottom a.consultation-link{
