@@ -104,4 +104,5 @@ html:has(.art-viewer[open]) {overflow:hidden}
 .stellar-page .portfolio-listing [data-category="visual"] .catalog-grid > .art-landscape {grid-column:span 2}
 [data-showcase="visual"] .art-landscape .art-image {aspect-ratio:16/9}
 [data-showcase="visual"] .art-landscape img {padding:0;object-fit:cover}
-[data-showcase="logo"] .art-pastel .art-image {background:#415172}
+[data-showcase="logo"] .art-pastel .art-image,
+.art-viewer.art-pastel figure {background:#415172}

@@ -1,6 +1,20 @@
 (() => {
   const collections = {
     logo: [
+      ['aimi', '元携帯ショップ店員 あいみ'], ['rei', '煌姫れい'],
+      ['magara', '禍靁・アフギエナ'], ['kotone', '狸月ことね'],
+      ['kitsune', '紅井キツネ'], ['ryoka', '波多江緑叶'],
+      ['taruto', '月宮たると'], ['morota', '盛ら太'],
+      ['yuu', '音箱ユウ'], ['mitsukata', '戸田光堅'],
+      ['yuine', '羽織結音'], ['kae', '灯条カエ'],
+      ['ema', '心斎橋エマ'], ['kanna', '涼風カンナ'],
+      ['mia', '桜空みあ'], ['kanoko', '小丹枝かの子'],
+      ['kotori', '小鳥遊ことり'], ['miriel', 'ミリ海月=L=ミリエル'],
+      ['loki', '月皇ロキ'], ['minori', '白藤稔理'],
+      ['meme', '猫乃メメ'], ['noir', '魔乃月ノワール'],
+      ['nemu', '起田ねむ'], ['sakura', '黛さくら'],
+      ['lili', 'LiLiRoze'], ['azabu', 'ゆる麻布'],
+      ['lilas', '高峯りら'], ['ichimei', '一冥'],
       ['minato', '月森湊'], ['fanon', 'ふぁのん'],
       ['shibano', '柴乃一'], ['yozora', '群青よぞら'],
       ['jin', '藤紫 仁'], ['haku', '白狐白漆'],
@@ -34,6 +48,7 @@
     ]
   };
   const base = 'assets/showcase/';
+  const lightLogos = new Set(['lico', 'haku', 'lili', 'meme', 'miriel', 'lilas', 'kae', 'nemu', 'yuu']);
   const viewer = document.createElement('dialog');
   viewer.className = 'art-viewer';
   viewer.setAttribute('aria-labelledby', 'art-title');
@@ -48,6 +63,7 @@
   };
   function show(kind, key, title) {
     const video = kind === 'motion';
+    viewer.classList.toggle('art-pastel', kind === 'logo' && lightLogos.has(key));
     const media = document.createElement(video ? 'video' : 'img');
     viewer.querySelector('h2').textContent = title;
     if (video) {
@@ -64,7 +80,7 @@
     const video = kind === 'motion';
     const item = document.createElement('li');
     if (kind === 'visual' && ['meadow', 'coast'].includes(key)) item.className = 'art-landscape';
-    if (kind === 'logo' && ['lico', 'haku'].includes(key)) item.className = 'art-pastel';
+    if (kind === 'logo' && lightLogos.has(key)) item.className = 'art-pastel';
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'art-tile';
