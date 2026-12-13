@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="104" viewBox="0 0 300 104" fill="none">
+  <defs>
+    <linearGradient id="arc" x1="0" y1="84" x2="292" y2="13" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#83deff" stop-opacity="0"/>
+      <stop offset=".53" stop-color="#92e7ff" stop-opacity=".72"/>
+      <stop offset=".8" stop-color="#fff0c5"/>
+      <stop offset="1" stop-color="#fdf8da" stop-opacity=".12"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff6cd" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ffcd85" stop-opacity="0"/>
+    </radialGradient>
+    <path id="spark" d="M0-12Q1-2 10 0Q1 1 0 12Q-1 2-10 0Q-1-1 0-12Z"/>
+  </defs>
+  <g stroke="url(#arc)">
+    <path d="M0 84Q140 103 300-11" stroke-width=".8"/>
+    <path d="M10 89Q149 105 306-9" stroke-width=".5"/>
+    <path d="M0 93Q177 86 299 0" stroke-width=".7" stroke-dasharray="1 5"/>
+  </g>
+  <circle cx="185" cy="52" r="23" fill="url(#glow)" opacity=".56"/>
+  <use href="#spark" transform="translate(185 52) rotate(9)" fill="#ffe497"/>
+  <use href="#spark" transform="translate(198 61) scale(.46)" fill="#8aeaff"/>
+  <use href="#spark" transform="translate(141 28) scale(.36)" fill="#fff"/>
+  <use href="#spark" transform="translate(102 76) scale(.4)" fill="#a0f2ff"/>
+  <use href="#spark" transform="translate(274 94) scale(.4)" fill="#ffe3a4"/>
+  <g fill="#fff1d1">
+    <circle cx="93" cy="45" r=".8"/><circle cx="160" cy="82" r="1.3"/>
+    <circle cx="170" cy="33" r="1"/><circle cx="218" cy="16" r="1.7"/>
+    <circle cx="216" cy="75" r=".8"/><circle cx="114" cy="20" r=".8"/>
+    <circle cx="67" cy="62" r="1"/><circle cx="193" cy="89" r=".9"/>
+  </g>
+</svg>

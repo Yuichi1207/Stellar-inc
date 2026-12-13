@@ -1,0 +1,129 @@
+/* Live2D sample player, shared by the landing and modelling pages. */
+html:has(.media-dialog[open]) { overflow: hidden; }
+dialog.media-dialog {
+  --accent: #87ebff;
+  --haze: #007eb27d;
+  --gutter: clamp(9px, 2vw, 19px);
+  --rim: linear-gradient(116deg,#fff1b8,#a8976f 11%,#6fa6cc 31%,#deefff 49%,#8892b6 62%,#ffe9aa 83%,#a58d62);
+  width: min(1000px, calc(100vw - 16px));
+  max-width: max(310px, calc((100dvh - 182px) * 1.77778));
+  max-height: calc(100dvh - 16px);
+  border: 1px solid transparent;
+  border-radius: 24px 8px;
+  background:
+    radial-gradient(ellipse 55% 42% at 92% 0%,var(--haze),transparent) padding-box,
+    radial-gradient(ellipse 65% 88% at 0% 0%,#244577,transparent) padding-box,
+    linear-gradient(128deg,#102449,#0a1632 55%,#172f57) padding-box,
+    var(--rim) border-box;
+  color: white;
+  box-shadow: inset 0 0 0 3px #09173380, inset 0 0 0 4px #ebf4ff30, 0 20px 66px #02071980;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.media-dialog[data-plan="Premium"] { --accent: #ffc4dc; --haze: #ab598c99; }
+dialog.media-dialog::backdrop {
+  background: #08152ece;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.media-dialog .dialog-header {
+  position: relative;
+  padding: 17px 18px 15px 22px;
+  border: none;
+  background: url(cinema-orbit.svg) right center / auto 100% no-repeat;
+}
+.media-dialog .dialog-header h2 {
+  color: #fff;
+  font: 700 clamp(17px,2vw,22px)/1.4 var(--sans);
+  letter-spacing: .045em;
+}
+.media-dialog .film-tier {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 3px;
+  color: var(--accent);
+  font: italic 700 clamp(15px,1.6vw,18px)/1.25 var(--sans);
+  letter-spacing: .02em;
+}
+.film-tier::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffdb82' d='M7 0Q7 7 14 8Q7 9 6 16Q6 9 0 8Q6 7 7 0'/%3E%3Cpath fill='%2380ebff' d='M13 0Q13 3 16 3Q13 3 13 6Q13 3 10 3Q13 3 13 0'/%3E%3C/svg%3E");
+}
+.film-tier::after {
+  content: "";
+  width: 46px;
+  height: 1px;
+  background: linear-gradient(90deg,currentColor,transparent);
+  opacity: .7;
+}
+.media-dialog .dialog-close {
+  position: relative;
+  flex: 0 0 44px;
+  height: 44px;
+  background: linear-gradient(140deg,#3a4f74,#101e3e) padding-box, var(--rim) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 2px 10px #09142e66;
+  font-size: 0;
+  color: white;
+}
+.dialog-close::before, .dialog-close::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  background: currentColor;
+  width: 19px;
+  height: 1.6px;
+  transform: rotate(45deg);
+}
+.dialog-close::after { transform: rotate(-45deg); }
+.media-dialog .dialog-body { padding: 0 var(--gutter); }
+.media-dialog .dialog-body iframe {
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #e9d9b9a6, 0 0 0 4px #08142c80;
+}
+.media-dialog .dialog-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto;
+  min-height: 58px;
+  color: #fff0ce;
+  font: 700 14px/1.5 var(--sans);
+  letter-spacing: .025em;
+}
+.dialog-fallback span { display: flex; gap: 8px; align-items: center; }
+.dialog-fallback span::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff0ce' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'%3E%3Cpath d='M6 3H2v11h11v-4M8 8l6-6M9 2h5v5'/%3E%3C/svg%3E");
+}
+.dialog-fallback::before, .dialog-fallback::after {
+  content: "";
+  flex: 0 1 96px;
+  height: 8px;
+  background: linear-gradient(90deg, transparent, #e5c78b) left center / calc(100% - 3px) 1px no-repeat,
+    radial-gradient(closest-side,#ffe9b0 80%,transparent) right center / 5px 5px no-repeat;
+}
+.dialog-fallback::after { transform: scaleX(-1); }
+.media-dialog .dialog-fallback span { flex: none; }
+.media-dialog .dialog-close:hover { color: var(--accent); }
+.media-dialog .dialog-fallback:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.media-dialog .dialog-close:focus-visible, .media-dialog .dialog-fallback:focus-visible {
+  outline: 2px solid #ffe4a5;
+  outline-offset: 3px;
+}
+.media-dialog .dialog-fallback:focus-visible { outline-offset: -6px; }
+@media (max-height: 540px) and (orientation: landscape) {
+  dialog.media-dialog { max-width: max(300px, calc((100dvh - 124px) * 1.77778)); }
+  .media-dialog .dialog-header { padding: 5px 10px 5px 18px; }
+  .media-dialog .dialog-header h2 { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+  .media-dialog .film-tier { margin: 0; font-size: 14px; }
+  .film-tier::after { display: none; }
+  .media-dialog .dialog-fallback { min-height: 44px; }
+}

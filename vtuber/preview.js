@@ -88,7 +88,15 @@
       });
     }
     opener = button;
-    title.textContent = heading;
+    const parts = /^(Advance|Premium)\s*／\s*(.+)$/.exec(heading);
+    dialog.dataset.plan = parts?.[1] || '';
+    title.textContent = parts ? parts[2] : heading;
+    if (parts) {
+      const plan = document.createElement('span');
+      plan.className = 'film-tier';
+      plan.textContent = parts[1] + ' ';
+      title.prepend(plan);
+    }
     body.replaceChildren();
     dialog.showModal();
     return body;
@@ -106,7 +114,9 @@
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       const fallback = document.createElement('a');
       fallback.className = 'dialog-fallback';
-      fallback.textContent = 'YouTubeで動画を見る';
+      const label = document.createElement('span');
+      label.textContent = 'YouTubeで動画を見る';
+      fallback.append(label);
       fallback.href = `https://www.youtube.com/watch?v=${id}`;
       fallback.target = '_blank';
       fallback.rel = 'noopener';
