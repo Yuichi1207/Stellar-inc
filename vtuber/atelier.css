@@ -71,7 +71,18 @@ body.stellar-landing{--gold:var(--ink)}
 #motion .film-info,#motion .night-link,#consultation .invite,#consultation .invite p,#consultation .invite small{color:var(--ink)}
 #motion .night-link:hover{color:var(--signal)}
 #motion .film .screen{background:#dae4f8}
-#motion .screen b{background:#fff;color:var(--ink)}
+#motion .screen .film-plan{
+  position:absolute;inset:0 auto auto 0;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:.46em .95em .5em .8em;
+  font:700 clamp(13px,1.18vw,17px)/1.15 var(--jp);
+  letter-spacing:.01em;color:#fff;
+  background:#0077a6;border-bottom-right-radius:1.15em;
+  box-shadow:0 2px 5px #1628531a;
+}
+#motion .screen .film-plan.premium{background:#a03c72}
+#motion .film-info{display:flex;align-items:baseline}
+#motion .film-info>span{margin-top:0}
 #consultation{background:#f3f2ff}
 #consultation .cast-prints a:after{background:linear-gradient(transparent,#fff9)}
 #consultation .cast-prints span{color:var(--ink);text-shadow:0 1px 5px #fff}
@@ -84,7 +95,6 @@ body.stellar-landing{--gold:var(--ink)}
 #motion .wrap{width:94%}
 #motion .film-info :is(h3,span,em),#flow ol li>span,.qa-row .letter,.reply>span{font-family:var(--sans);font-style:normal;font-weight:400;color:inherit}
 #motion .film-info span,#flow ol li>span{font-size:16px;letter-spacing:-.015em;margin-top:.2em}
-#motion .film-info em{color:#5f6e8d}
 #motion .night-link{font-family:var(--sans);border-color:var(--ink);font-size:17px}
 #flow h3,#pricing .plan-tagline,#pricing .expression-group h3{font-weight:500;letter-spacing:.005em}
 #flow p,#pricing :is(.plan-tagline,.plan-description,.plan-includes,.pricing-note,.expression-note,.plan-card,.plan-price,.expression-group h3,figcaption){font-family:var(--sans);color:#38486c}
