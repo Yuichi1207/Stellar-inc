@@ -100,6 +100,9 @@
   window.StellarShowcase = {collections, tile};
   document.querySelectorAll('ul[data-showcase]').forEach(list => {
     const kind = list.dataset.showcase;
-    list.append(...collections[kind].slice(0, Number(list.dataset.limit)).map(x => tile(kind, x)));
+    const works = collections[kind];
+    list.append(...works.slice(0, Number(list.dataset.limit)).map(x => tile(kind, x)));
+    const count = list.closest('section')?.querySelector('[data-showcase-total]');
+    if (count) count.textContent = '全' + works.length + '件';
   });
 })();

@@ -19,6 +19,7 @@
   const filters = [...shell.querySelectorAll("[data-catalog-gender]")];
   const genre = shell.querySelector('[data-catalog-genre]');
   const clear = shell.querySelector('[data-catalog-clear]');
+  const catalogItems = artworks.filter(w => (isMini ? w.mini_asset : w.fullbody_asset) && w.art_frame);
   let state = { gender: "all", genre: "all", query: "" };
   let matches = [];
   let shown = 0;
@@ -48,12 +49,11 @@
   const rail = bar.querySelector('.catalog-progress-rail');
   const loaded = bar.querySelector('.catalog-progress-loaded');
   const number = new Intl.NumberFormat('ja-JP');
-  let frame = 0, lastRange = '', columns = 1, headerHeight = 0;
+  let frame = 0, lastRange = '', headerHeight = 0;
   function scheduleProgress() {
     if (!frame) frame = requestAnimationFrame(updateProgress);
   }
   function measure() {
-    columns = parseInt(getComputedStyle(grid).getPropertyValue('--cols'),10) || 1;
     headerHeight = header.offsetHeight;
     bar.style.setProperty('--header-edge', headerHeight+'px');
     grid.style.setProperty('--catalog-top', headerHeight+'px');
@@ -63,27 +63,40 @@
     frame = 0;
     const rect = grid.getBoundingClientRect();
     const top = headerHeight + bar.offsetHeight;
-    const bottom = window.innerHeight;
+    const bottom = window.visualViewport?.height ?? window.innerHeight;
     const tracking = shown > 0 && rect.top <= headerHeight && rect.bottom > top && bottom > top;
     bar.classList.toggle('is-tracking', tracking);
     if (!tracking) return;
 
-    // Rows vary in height (names, tags, full-length mode). Search row starts
-    // rather than reading the layout of every card in a large collection.
+    // Search actual card positions. A landscape piece can occupy two columns,
+    // and cards in one row can end at different heights.
     const cards = grid.children;
-    const rows = Math.ceil(shown / columns);
-    function rowAt(y) {
-      let lo = 0, hi = rows;
-      while (lo + 1 < hi) {
+    function firstStartingAt(y) {
+      let lo = 0, hi = cards.length;
+      while (lo < hi) {
         const mid = (lo + hi) >> 1;
-        if (cards[mid * columns].getBoundingClientRect().top < y) lo = mid;
+        if (cards[mid].getBoundingClientRect().top < y) lo = mid + 1;
         else hi = mid;
       }
       return lo;
     }
-    let first = rowAt(top) * columns;
-    const last = Math.min(shown, (rowAt(bottom) + 1) * columns);
-    while (first + 1 < last && cards[first].getBoundingClientRect().bottom <= top) first++;
+    const last = firstStartingAt(bottom);
+    let first = firstStartingAt(top);
+    if (first > 0) {
+      // Inspect just the row crossing the bar, including partially visible cards.
+      const previousTop = cards[first - 1].getBoundingClientRect().top;
+      let i = first - 1;
+      while (i >= 0) {
+        const bounds = cards[i].getBoundingClientRect();
+        if (bounds.top !== previousTop) break;
+        if (bounds.bottom > top) first = i;
+        i--;
+      }
+    }
+    if (first >= last) {
+      bar.classList.remove('is-tracking');
+      return;
+    }
     first++;
     const label = first === last ? number.format(first) : number.format(first)+'–'+number.format(last);
     if (label === lastRange) return;
@@ -97,9 +110,13 @@
     lastRange = '';
     total.textContent = '全'+number.format(matches.length)+'件';
     loaded.textContent = '';
-    const amount = document.createElement('b');
-    amount.textContent = shown === matches.length ? '全' : number.format(shown);
-    loaded.append(amount,'件読み込み済み');
+    if (state.category) {
+      loaded.textContent = kinds.find(link => link.dataset.kind === state.category).textContent;
+    } else {
+      const amount = document.createElement('b');
+      amount.textContent = shown === matches.length ? '全' : number.format(shown);
+      loaded.append(amount,'件読み込み済み');
+    }
     rail.setAttribute('aria-valuemax', matches.length);
     scheduleProgress();
   }
@@ -111,6 +128,7 @@
   });
   window.addEventListener('scroll', scheduleProgress, {passive:true});
   window.addEventListener('resize', measure);
+  window.visualViewport?.addEventListener('resize', scheduleProgress);
   window.addEventListener('pageshow', measure);
   if ('ResizeObserver' in window) {
     const size = new ResizeObserver(measure);
@@ -185,7 +203,7 @@
     input.value = state.query;
     if (genre) {
       genre.value = state.genre;
-      const matchingGender = api.select(artworks, state.gender, state.query);
+      const matchingGender = api.select(catalogItems, state.gender, state.query);
       [...genre.options].forEach(option => {
         if (option.value === 'all') return;
         const count = matchingGender.filter(w => (w.genres || []).includes(option.value)).length;
@@ -203,7 +221,7 @@
       shell.dataset.category = grid.dataset.showcase = state.category;
       matches = showcase.collections[state.category];
       grid.replaceChildren(...matches.map(entry => showcase.tile(state.category, entry)));
-      shown = matches.length;
+      shown = grid.childElementCount;
       empty.hidden = clear.hidden = true;
       updateStatus();
       measure();
@@ -211,7 +229,7 @@
     }
     delete shell.dataset.category;
     delete grid.dataset.showcase;
-    matches = api.select(artworks.filter(w => (isMini ? w.mini_asset : w.fullbody_asset) && w.art_frame), state.gender, state.query, state.genre);
+    matches = api.select(catalogItems, state.gender, state.query, state.genre);
     shown = 0;
     grid.replaceChildren();
     filters.forEach(button => { const active = button.dataset.catalogGender === state.gender; button.setAttribute("aria-pressed", String(active)); button.classList.toggle("is-active", active); });
@@ -237,7 +255,7 @@
     const start = shown;
     const next = matches.slice(start, start + batchSize);
     grid.append(...next.map((work, index) => card(work, start + index)));
-    shown += next.length;
+    shown = grid.childElementCount;
     updateStatus();
   }
   function loadMore() {
