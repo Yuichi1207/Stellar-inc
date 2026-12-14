@@ -220,7 +220,7 @@
     if (state.category) {
       shell.dataset.category = grid.dataset.showcase = state.category;
       matches = showcase.collections[state.category];
-      grid.replaceChildren(...matches.map(entry => showcase.tile(state.category, entry)));
+      grid.replaceChildren(...matches.map((entry, index) => showcase.tile(state.category, entry, index)));
       shown = grid.childElementCount;
       empty.hidden = clear.hidden = true;
       updateStatus();

@@ -104,5 +104,13 @@ html:has(.art-viewer[open]) {overflow:hidden}
 .stellar-page .portfolio-listing [data-category="visual"] .catalog-grid > .art-landscape {grid-column:span 2}
 [data-showcase="visual"] .art-landscape .art-image {aspect-ratio:16/9}
 [data-showcase="visual"] .art-landscape img {padding:0;object-fit:cover}
-[data-showcase="logo"] .art-pastel .art-image,
-.art-viewer.art-pastel figure {background:#415172}
+[data-showcase="logo"] .art-pastel .art-image img,
+.art-viewer.art-pastel figure img {
+  filter:drop-shadow(0 0 .65px #244578c9) drop-shadow(0 1px 1.5px #385b9259);
+}
+.catalog-grid[data-showcase="logo"] .art-image img {padding:11% 10% 9%}
+.art-image .logo-position {
+  position:absolute;top:6%;left:6%;color:#416784;
+  font:600 clamp(11px,1.15vw,14px)/1.2 var(--jp);
+  letter-spacing:.05em;font-variant-numeric:tabular-nums;
+}

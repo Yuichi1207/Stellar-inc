@@ -76,7 +76,7 @@
     viewer.showModal();
     if (video) media.play().catch(() => { /* Native controls remain available. */ });
   }
-  function tile(kind, [key, title]) {
+  function tile(kind, [key, title], position) {
     const video = kind === 'motion';
     const item = document.createElement('li');
     if (kind === 'visual' && ['meadow', 'coast'].includes(key)) item.className = 'art-landscape';
@@ -87,7 +87,22 @@
     button.setAttribute('aria-label', title + (video ? 'を再生' : 'を拡大'));
     button.setAttribute('aria-haspopup', 'dialog');
     button.innerHTML = '<span class="art-image"><img loading="lazy" alt=""><i aria-hidden="true"></i></span>';
-    button.querySelector('img').src = base + key + (video ? '.jpg' : kind === 'visual' ? '-sm.webp' : '.webp');
+    const image = button.querySelector('img');
+    if (kind === 'logo') {
+      if (position !== undefined) {
+        image.loading = 'eager';
+        const number = document.createElement('span');
+        number.className = 'logo-position';
+        number.setAttribute('aria-hidden', 'true');
+        number.textContent = String(position + 1).padStart(2, '0');
+        image.parentNode.append(number);
+      }
+      image.alt = title;
+      image.addEventListener('error', () => { image.src = base + key + '.webp'; }, {once:true});
+      image.src = base + 'thumbs/' + key + '.webp';
+    } else {
+      image.src = base + key + (video ? '.jpg' : kind === 'visual' ? '-sm.webp' : '.webp');
+    }
     if (kind !== 'logo') {
       const label = document.createElement('span');
       label.textContent = title;
