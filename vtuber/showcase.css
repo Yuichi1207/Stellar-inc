@@ -67,7 +67,7 @@
 .stellar-page main .showcase-section h2 {font:700 17px/1.6 var(--jp)!important;letter-spacing:.09em!important;text-align:center!important;color:#18335b;margin:0}
 .stellar-page .showcase-section p {margin:14px auto 0;font:500 15px/1.9 var(--jp);color:#364e69;text-wrap:balance}
 .stellar-page .feature-list {max-width:920px;gap:16px}
-.stellar-page #actions .feature-list {--cols:2;max-width:580px;gap:24px}
+.stellar-page #actions .feature-list {max-width:1020px;gap:22px}
 .stellar-page .showcase-section .collection-link {
   margin:28px auto 0;display:inline-flex;align-items:center;gap:18px;text-decoration:none;
   font:700 15px/1.4 var(--jp);color:#075c80;min-height:48px;
@@ -88,6 +88,8 @@ html:has(.art-viewer[open]) {overflow:hidden}
 .art-viewer img {padding:5%;box-sizing:border-box}
 .art-viewer video {width:100%;aspect-ratio:1}
 @media(max-width:860px){
+ .stellar-page #actions .feature-list {max-width:580px}
+ .stellar-page #actions .feature-list>li:nth-child(n+3) {display:none}
  .stellar-page .portfolio-listing .works-kind-nav {grid-template-columns:repeat(3,minmax(0,1fr));margin:22px auto 12px;gap:7px}
  .stellar-page .portfolio-listing .works-kind-nav a {font-size:clamp(11px,3.2vw,14px);min-height:42px;letter-spacing:0}
  .stellar-page .portfolio-listing [data-category] .catalog-grid,.stellar-page .feature-list,.stellar-page #actions .feature-list {--cols:2;gap:16px 10px}

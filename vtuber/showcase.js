@@ -116,7 +116,10 @@
   document.querySelectorAll('ul[data-showcase]').forEach(list => {
     const kind = list.dataset.showcase;
     const works = collections[kind];
-    list.append(...works.slice(0, Number(list.dataset.limit)).map(x => tile(kind, x)));
+    const featured = list.dataset.featured
+      ? list.dataset.featured.split(' ').map(id => works.find(([key]) => key === id)).filter(Boolean)
+      : works.slice(0, Number(list.dataset.limit));
+    list.append(...featured.map(x => tile(kind, x)));
     const count = list.closest('section')?.querySelector('[data-showcase-total]');
     if (count) count.textContent = '全' + works.length + '件';
   });
