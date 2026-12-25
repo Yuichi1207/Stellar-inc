@@ -61,14 +61,14 @@
     stage.querySelector('video')?.pause();
     stage.replaceChildren();
   };
-  function show(kind, key, title) {
+  function show(kind, key, title, preview) {
     const video = kind === 'motion';
     viewer.classList.toggle('art-pastel', kind === 'logo' && lightLogos.has(key));
     const media = document.createElement(video ? 'video' : 'img');
     viewer.querySelector('h2').textContent = title;
     if (video) {
       media.controls = media.playsInline = media.muted = media.loop = true;
-      media.poster = base + key + '.jpg';
+      if (preview.naturalWidth) media.poster = preview.currentSrc;
       media.setAttribute('aria-label', title);
     } else media.alt = title;
     media.src = base + key + (video ? '.mp4' : '.webp');
@@ -100,15 +100,29 @@
       image.alt = title;
       image.addEventListener('error', () => { image.src = base + key + '.webp'; }, {once:true});
       image.src = base + 'thumbs/' + key + '.webp';
+    } else if (video) {
+      image.loading = 'eager';
+      image.fetchPriority = 'low';
+      image.addEventListener('error', () => {
+        // Keep playback available even when neither preview can load.
+        image.addEventListener('error', () => {
+          const prompt = document.createElement('span');
+          prompt.textContent = '動画を再生';
+          prompt.style.placeSelf = 'center';
+          image.replaceWith(prompt);
+        }, {once:true});
+        image.src = base + key + '.jpg';
+      }, {once:true});
+      image.src = base + 'thumbs/' + key + '.webp';
     } else {
-      image.src = base + key + (video ? '.jpg' : kind === 'visual' ? '-sm.webp' : '.webp');
+      image.src = base + key + (kind === 'visual' ? '-sm.webp' : '.webp');
     }
     if (kind !== 'logo') {
       const label = document.createElement('span');
       label.textContent = title;
       button.append(label);
     }
-    button.onclick = () => show(kind, key, title);
+    button.onclick = () => show(kind, key, title, image);
     item.append(button);
     return item;
   }
